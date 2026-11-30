@@ -2,11 +2,11 @@
 
 **Maanantai 30.11.2026** (Monday)
 
-_Last updated: 2026-11-30 05:39 (Europe/Helsinki)_
+_Last updated: 2026-11-30 11:01 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
-- ⚠️ Menu unavailable right now — see the [website](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola) directly. (today's menu block not found)
+- Pannupihvejä sienikastikkeessa (L, G)  Valkosipulikermaperunoita (L,G) Tuorejuustotäytteiset kasvispihvit  jogurttikastiketta (L,G) — 14,00 € 🥬 🧀 🍄‍🟫
 
 ## 2. 🏭 [Ravintola Factory Leppävaara](https://ravintolafactory.com/lounasravintolat/ravintolat/espoo-leppavaara/)
 
@@ -57,19 +57,19 @@ _Last updated: 2026-11-30 05:39 (Europe/Helsinki)_
 
 ## 6. ☕ [Restaurant & Café SooS](https://juvenes.fi/en/restaurant-cafe-soos/)
 
-- Salad and soup
-    - Keittolounas: Mausteinen tomaattikeitto G, M, Mu, VEG, \*, SIS.LUOMUA 🍲 🍅
-    - My Salad: Runsas salaattipöytä 🥗
+- My Plate
+    - Easy Plate: Halloumipita L, Tikkuperunoita G, M, Mu, VEG
+    - Favourite Plate: Grillattua kirjolohta sitruunamarinadissa G, M, Mu, Röstiperuna G, M, Mu, VEG, Tilli-jogurttikastiketta G, L 🐟 🥔 🍋 🔥
 - Lounas
     - Aamiainen: Luomu kaurapuuroa M, Mu, VEG, \*, SIS.LUOMUA
     - Cozy: Uuniperunat tonnikalatäytteellä G, L, Mu, \* 🐟 🥔
     - Cozy: Broileri-pinaattipastavuoka L 🐔 🍝
     - Roots: Uuniperunaa G, M, Mu, VEG, \*, Tofuskagen G, M, VEG, SIS.LUOMUA 🥔
-    - Sides: Paahdettuja porkkanoita G, L, Mu 🥕
+    - Sides: Paahdetut kasvikset M,G,Veg 🥬
     - Jälkiruoka: Sitruunarahkaa G, L, Mu 🍋 🍰
-- My Plate
-    - Easy Plate: Halloumiburger L, Tikkuperunoita G, M, Mu, VEG 🍔
-    - Favourite Plate: Grillattua kirjolohta sitruunamarinadissa G, M, Mu, Röstiperuna G, M, Mu, VEG, Tilli-jogurttikastiketta G, L 🐟 🥔 🍋 🔥
+- Salad and soup
+    - Keittolounas: Mausteinen tomaattikeitto G, M, Mu, VEG, \*, SIS.LUOMUA 🍲 🍅
+    - My Salad: Runsas salaattipöytä 🥗
 
 ## 7. 🥗 [Dylan Lepuski](https://www.dylan.fi/lepuski)
 
@@ -82,7 +82,7 @@ _Last updated: 2026-11-30 05:39 (Europe/Helsinki)_
 - Kasvisruoka
     - Punajuuri-linssikiusausta vegefetalla (G, V) — 14,00 €
 - Kotiruoka
-    - Kermaista koskenlaskija-kebabkiusaus (L, G) ja etikkapunajuuria (V, G) — 14,00 €
+    - Kermaista kebab-Koskenlaskijakiusausta (L, G) ja etikkapunajuuria (V, G) — 14,00 €
     - Täyteläistä curry-kanakiusausta (L, G) ja mustaherukkahilloa (V, G) — 14,00 € 🐔
 - Jälkiruoka
     - Mansikka-vaniljarahkaa (L, G)
@@ -94,7 +94,7 @@ _Last updated: 2026-11-30 05:39 (Europe/Helsinki)_
     - Kermainen sienikeitto (L, G) 🍲 🍄‍🟫
     - Runsas ja raikas Fortezzan salaattipöytä 🥗
 - Lämmin pöytä — 13,90 €
-    - Tomaattitäytteisiä broilermurekepihvejä ja yrttirisottoa (L) 🐔 🍅
+    - Tomaattitäytteisiä broilermurekepihvejä ja sieni-yrttirisottoa 🐔 🍄‍🟫 🍅
     - Kasvispihvejä, jogurttikastiketta (L, G) 🥬
 - Jälkiruoka
     - Lakritsirahka (L, G)
@@ -113,6 +113,10 @@ _Last updated: 2026-11-30 05:39 (Europe/Helsinki)_
     - Puolukkaa (A, G, L, M, Veg)
     - Riisiä (G, L, M, Veg) 🍚
     - Päivän jälkiruoka () 🍰
+- Juusto () 🧀
+- Punnittava Fresh buffet 18,90 €/kg — 18,90 €/kg
+    - Kananmuna () 🥚
+    - lohi () 🐟
 
 ## 11. 🏢 [Tastory Q4A](https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/tastory/kaupungit/espoo/q4a/)
 
