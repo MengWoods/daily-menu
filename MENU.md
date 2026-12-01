@@ -2,7 +2,7 @@
 
 **Tiistai 01.12.2026** (Tuesday)
 
-_Last updated: 2026-12-01 13:08 (Europe/Helsinki)_
+_Last updated: 2026-12-01 18:39 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
@@ -63,9 +63,6 @@ _Last updated: 2026-12-01 13:08 (Europe/Helsinki)_
 
 ## 6. ☕ [Restaurant & Café SooS](https://juvenes.fi/en/restaurant-cafe-soos/)
 
-- My Plate
-    - Easy Plate: Halloumipita L, Tikkuperunoita G, M, Mu, VEG
-    - Favourite Plate: Grillattua kirjolohta sitruunamarinadissa G, M, Mu, Röstiperuna G, M, Mu, VEG, Tilli-jogurttikastiketta G, L 🐟 🥔 🍋 🔥
 - Lounas
     - Aamiainen: Tattaripuuro G,Veg
     - Cozy: Ylikypsää possua vindalookastikkeessa G, M, Mu, SIS.LUOMUA, Riisiä G, M, Mu, VEG, \* 🍚 🐖
@@ -75,6 +72,9 @@ _Last updated: 2026-12-01 13:08 (Europe/Helsinki)_
 - Salad and soup
     - Keittolounas: Punajuurisosekeittoa G, L, Mu, \*, SIS.LUOMUA 🍲
     - My Salad: Runsas salaattipöytä 🥗
+- My Plate
+    - Easy Plate: Halloumipita L, Tikkuperunoita G, M, Mu, VEG
+    - Favourite Plate: Grillattua kirjolohta sitruunamarinadissa G, M, Mu, Röstiperuna G, M, Mu, VEG, Tilli-jogurttikastiketta G, L 🐟 🥔 🍋 🔥
 
 ## 7. 🥗 [Dylan Lepuski](https://www.dylan.fi/lepuski)
 
