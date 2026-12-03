@@ -2,7 +2,7 @@
 
 **Torstai 03.12.2026** (Thursday)
 
-_Last updated: 2026-12-03 00:04 (Europe/Helsinki)_
+_Last updated: 2026-12-03 23:44 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
@@ -70,12 +70,12 @@ _Last updated: 2026-12-03 00:04 (Europe/Helsinki)_
     - Roots: Välimeren kasvispihvejä G, L, Rosmariini-kermaperunoita G, L, Mu, SIS.LUOMUA, Basilika-jogurttikastiketta G, L, Mu 🥬
     - Sides: Paahdettuja balsamicopunajuuria G, L, M, Mu, VEG
     - Jälkiruoka: Lakritsi-suklaamoussea G, L, Mu 🍫 🍰
-- Salad and soup
-    - Keittolounas: Kasvishernekeittoa G, M, Mu, VEG, \*, SIS.LUOMUA 🍲 🥬
-    - My Salad: Runsas salaattipöytä 🥗
 - My Plate
     - Easy Plate: Soossin naughtyburger L, Tikkuperunoita G, M, Mu, VEG 🍔
     - Favourite Plate: Grillattua kirjolohta sitruunamarinadissa G, M, Mu, Röstiperuna G, M, Mu, VEG, Tilli-jogurttikastiketta G, L 🐟 🥔 🍋 🔥
+- Salad and soup
+    - Keittolounas: Kasvishernekeittoa G, M, Mu, VEG, \*, SIS.LUOMUA 🍲 🥬
+    - My Salad: Runsas salaattipöytä 🥗
 
 ## 7. 🥗 [Dylan Lepuski](https://www.dylan.fi/lepuski)
 
@@ -87,7 +87,7 @@ _Last updated: 2026-12-03 00:04 (Europe/Helsinki)_
     - Hernisviillokkia ja mustaherukkahilloa (G, V) — 14,00 €
 - Kotiruoka
     - Dylanin pannupihvejä viski-kermakastikkeessa (L, G) — 14,00 €
-    - Lepuskin itse paneroitua päivän vaaleaa kalaa (M, G) — 14,00 € 🐟
+    - Lepuskin itse paneroitua päivän vaaleaa kalaa (M, G, KM) — 14,00 € 🐟
 - Lisuke
     - Raikasta tartarkastiketta (L, G, KM)
     - Perinteistä perunamuusia (L, G, Saatavilla V) 🥔
@@ -128,7 +128,8 @@ _Last updated: 2026-12-03 00:04 (Europe/Helsinki)_
 
 - Bataatti-kookossosekeittoa (G, ILM, L, M, Veg, VS) 🍲 🍠
 - Välimeren halloumipiirakkaa (A, ILM, VS)
-- Pariloitu broilerinfilee (G, L, M), maustevoita (A, G, L) ja paahdettua perunaa ja bataattia (\*, G, ILM, L, M, Veg) 🐔 🍠 🥔
+- Pariloitu broilerinfilee (G, L, M) ja paahdettua perunaa ja bataattia (\*, G, ILM, L, M, Veg) 🐔 🍠 🥔
+- Dijonsinappikastike ()
 - Kermaista kirjolohikeittoa (A, G, ILM, L) 🐟 🍲
 - Satokauden kasviksia (G, L, M, Veg) 🥬
 - Piparkakkutiramisua (A, L) 🍰
