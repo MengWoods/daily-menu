@@ -121,6 +121,7 @@
     background: inherit;
     cursor: pointer;
   }
+  .card-header:has(+ .card-menu[hidden]) { border-radius: 7px; }
   h2 { margin: 0; color: var(--heading); font-size: 1.0625rem; line-height: 1.25; }
   h2 a { color: inherit; text-decoration-color: var(--border); text-underline-offset: 2px; }
   h2 a:hover { text-decoration-color: var(--accent); }
