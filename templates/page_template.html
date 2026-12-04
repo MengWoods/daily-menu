@@ -12,7 +12,7 @@
     --surface: light-dark(#fffcf6, #202e25);
     --text: light-dark(#263225, #f4efe3);
     --heading: light-dark(#18271e, #faf4e9);
-    --dish-text: light-dark(#535e54, #bfc9be);
+    --dish-text: light-dark(#5c655c, #adb9ac);
     --tint-strength: 22%;
     --muted: light-dark(#685e50, #c7bda8);
     --accent: light-dark(#28664d, #91ddba);
@@ -120,7 +120,7 @@
     background: inherit;
     cursor: pointer;
   }
-  h2 { margin: 0; color: var(--heading); font-size: 1.125rem; line-height: 1.25; }
+  h2 { margin: 0; color: var(--heading); font-size: 1.0625rem; line-height: 1.25; }
   h2 a { color: inherit; text-decoration-color: var(--border); text-underline-offset: 2px; }
   h2 a:hover { text-decoration-color: var(--accent); }
   .card-actions { display: flex; flex: none; gap: 4px; }
@@ -130,7 +130,8 @@
     width: 32px;
     min-height: 32px;
     padding: 0;
-    background: transparent;
+    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 88%, var(--tint));
     color: var(--muted);
     font-size: 1rem;
   }
@@ -140,7 +141,7 @@
   .fold-menu[aria-expanded="true"] .line-icon { transform: rotate(180deg); }
   ul { list-style: none; margin: 0; padding: 0; }
   .restaurant-card > ul, .card-menu > ul { border-top: 1px solid var(--border); padding: 5px 12px; }
-  li[data-course] { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; }
+  li[data-course] { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; font-size: .90625rem; }
   li[data-course] + li[data-course] { border-top: 1px solid var(--border); }
   .dish { flex: 1; min-width: 0; color: var(--dish-text); }
   .tags { flex: 0 0 auto; max-width: 30%; font-size: .875rem; text-align: end; }
