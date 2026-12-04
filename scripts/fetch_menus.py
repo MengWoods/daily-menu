@@ -620,7 +620,7 @@ def build_markdown(restaurants: list[dict], today: datetime) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def restructure_html(body_html: str) -> str:
+def restructure_html(body_html: str, buffet_urls: set[str]) -> str:
     """Group each restaurant's heading+list into a card, split the trailing
     emoji hints of each dish line into their own right-aligned column, and
     turn a nested <ul> inside an <li> into a category label + sub-list."""
@@ -655,6 +655,8 @@ def restructure_html(body_html: str) -> str:
         label_text = li.get_text(" ", strip=True)
         li.clear()
         li["class"] = li.get("class", []) + ["category-item"]
+        if "buffet" in label_text.casefold():
+            li["data-buffet"] = "true"
         label_span = soup.new_tag("span", **{"class": "category-label"})
         label_span.string = label_text
         li.append(label_span)
@@ -685,15 +687,22 @@ def restructure_html(body_html: str) -> str:
 
     top_level_tags = soup.find_all(recursive=False)
     grid = soup.new_tag("div", **{"class": "restaurants-grid"})
+    # The template renders the title and date separately.
+    for tag in top_level_tags:
+        if tag.name == "h2":
+            break
+        if tag.name in {"h1", "p"}:
+            tag.extract()
     i = 0
     while i < len(top_level_tags):
         tag = top_level_tags[i]
         if tag.name == "h2":
             card = soup.new_tag("section", **{"class": "restaurant-card"})
-            card["data-order"] = str(len(grid.find_all("section", recursive=False)))
             link = tag.find("a")
             card["data-restaurant"] = link.get_text(strip=True) if link else tag.get_text(strip=True)
-            # Drop the "1. " numbering from the markdown; the page re-sorts cards.
+            if link and link.get("href") in buffet_urls:
+                card["data-buffet"] = "true"
+            # Keep the numbering in the standalone Markdown menu.
             first = tag.contents[0] if tag.contents else None
             if isinstance(first, str):
                 first.replace_with(re.sub(r"^\s*\d+\.\s*", "", first))
@@ -707,12 +716,17 @@ def restructure_html(body_html: str) -> str:
     return str(soup)
 
 
-def build_html(markdown_text: str, today: datetime) -> str:
+def build_html(markdown_text: str, today: datetime, restaurants: list[dict]) -> str:
     body = md.markdown(markdown_text, extensions=["extra", "sane_lists"])
-    body = restructure_html(body)
+    buffet_urls = {cfg["url"] for cfg in restaurants if cfg.get("buffet") and cfg.get("url")}
+    body = restructure_html(body, buffet_urls)
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
-    updated = today.strftime("%Y-%m-%d %H:%M")
-    return template.replace("{{BODY}}", body).replace("{{UPDATED}}", updated)
+    date_label = f"{EN_WEEKDAYS[today.weekday()]}, {today:%d.%m.%Y}"
+    return (
+        template.replace("{{DATE}}", today.date().isoformat())
+        .replace("{{DISPLAY_DATE}}", date_label)
+        .replace("{{BODY}}", body)
+    )
 
 
 def main() -> int:
@@ -725,7 +739,7 @@ def main() -> int:
     markdown_text = build_markdown(restaurants, today)
     MENU_MD_PATH.write_text(markdown_text, encoding="utf-8")
 
-    html = build_html(markdown_text, today)
+    html = build_html(markdown_text, today, restaurants)
     INDEX_HTML_PATH.write_text(html, encoding="utf-8")
 
     print(f"Wrote {MENU_MD_PATH} and {INDEX_HTML_PATH}")

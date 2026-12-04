@@ -1,365 +1,177 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Lunch Menu — Leppävaara, Espoo</title>
 <meta name="description" content="Today's lunch menus from restaurants near the office in Leppävaara, Espoo.">
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #fff4df;
-    --bg-wash-a: rgba(255, 119, 89, 0.24);
-    --bg-wash-b: rgba(31, 157, 122, 0.18);
-    --card-bg: rgba(255, 252, 244, 0.94);
-    --heading-bg: #fff9eb;
-    --text: #263225;
-    --muted: #716655;
-    --accent: #e4572e;
-    --accent-2: #1f9d7a;
-    --tag-bg: #ffe7bd;
-    --border: #ecd6b8;
-    --shadow: rgba(118, 73, 35, 0.12);
-    --chip-on-text: #ffffff;
-    --bar-bg: rgba(255, 244, 223, 0.86);
+    --bg: light-dark(#fff8eb, #17231d);
+    --surface: light-dark(#fffcf6, #202e25);
+    --text: light-dark(#263225, #f4efe3);
+    --heading: light-dark(#18271e, #faf4e9);
+    --dish-text: light-dark(#455046, #d3d9cf);
+    --tint-strength: 22%;
+    --muted: light-dark(#685e50, #c7bda8);
+    --accent: light-dark(#28664d, #91ddba);
+    --active: light-dark(#e0efe5, #293e31);
+    --border: light-dark(#e4d7c3, #405344);
   }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; --tint-strength: 13%; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #17231d;
-      --bg-wash-a: rgba(255, 180, 89, 0.18);
-      --bg-wash-b: rgba(69, 190, 151, 0.16);
-      --card-bg: rgba(31, 42, 35, 0.94);
-      --heading-bg: #26362b;
-      --text: #f4efe3;
-      --muted: #c7bda8;
-      --accent: #ff9f5a;
-      --accent-2: #5bd0ac;
-      --tag-bg: #43331f;
-      --border: #3f5242;
-      --shadow: rgba(0, 0, 0, 0.28);
-      --chip-on-text: #1d1408;
-      --bar-bg: rgba(23, 35, 29, 0.86);
-    }
+    :root:not([data-theme]) { --tint-strength: 13%; }
   }
   * { box-sizing: border-box; }
-  html, body {
+  [hidden] { display: none !important; }
+  body {
     margin: 0;
-    padding: 0;
-    background:
-      radial-gradient(circle at top left, var(--bg-wash-a), transparent 34rem),
-      radial-gradient(circle at top right, var(--bg-wash-b), transparent 30rem),
-      linear-gradient(160deg, var(--bg), var(--bg));
+    background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-text-size-adjust: 100%;
+    font: .875rem/1.4 system-ui, sans-serif;
   }
-  .wrap {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 20px 16px 48px;
-  }
-  h1 {
-    font-size: 1.6rem;
-    line-height: 1.25;
-    margin: 8px 0 4px;
-    color: var(--accent);
-  }
-  h1::before { content: none; }
-  .wrap > p:first-of-type {
-    font-size: 1.05rem;
-    color: var(--muted);
-    margin-top: 0;
-  }
-  .wrap > p:first-of-type strong { color: var(--text); }
-  em {
-    color: var(--muted);
-    font-style: normal;
-    font-size: 0.85rem;
-    display: inline-block;
-    margin-bottom: 12px;
-  }
-  .restaurants-grid {
+  .wrap { max-width: 70rem; margin: auto; padding: 14px 12px 24px; }
+  .page-header { position: relative; padding-inline-end: 48px; }
+  #theme-toggle {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 4px 20px;
-  }
-  h2 {
-    font-size: 1.15rem;
-    margin: 24px 0 10px;
-    padding: 12px 14px;
-    background: linear-gradient(135deg, var(--heading-bg), var(--card-bg));
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--accent);
-    border-radius: 10px;
-    box-shadow: 0 10px 26px var(--shadow);
-  }
-  h2 a {
-    color: var(--text);
-    text-decoration: none;
-  }
-  h2 a:hover, h2 a:focus { text-decoration: underline; }
-  ul {
-    list-style: none;
-    margin: 0 0 8px;
+    place-items: center;
+    width: 40px;
+    height: 40px;
     padding: 0;
+    color: var(--accent);
+    font-size: 1.125rem;
   }
-  li {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-top: none;
-    padding: 10px 14px;
-    font-size: 0.98rem;
-    line-height: 1.45;
-  }
-  li::before {
-    content: "–";
-    color: var(--accent-2);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  li .dish {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  li .tags {
-    flex-shrink: 0;
-    white-space: nowrap;
-    background: var(--tag-bg);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--text);
-    font-size: 0.9rem;
-    line-height: 1.4;
-    padding: 1px 8px;
-    padding-left: 8px;
-    text-align: right;
-  }
-  .restaurant-card > ul > li:first-of-type { border-top: 1px solid var(--border); }
-  .restaurant-card > ul > li:last-child { border-radius: 0 0 10px 10px; }
-
-  li.category-item {
-    display: block;
-    padding: 10px 14px 4px;
-  }
-  li.category-item::before { content: none; }
-  .category-label {
-    display: block;
-    font-weight: 700;
-    color: var(--accent-2);
-    margin-bottom: 6px;
-  }
-  ul.sub-list {
-    margin: 0;
-    padding: 0 0 6px;
-  }
-  ul.sub-list li {
-    border: none;
-    background: transparent;
-    padding: 4px 0 4px 16px;
-  }
-  /* ---- Diet filter bar, picks and re-sorting (driven by the script below) ---- */
-  .diet-bar {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    margin: 4px -16px 0;
-    padding: 10px 16px;
-    background: var(--bar-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid transparent;
-  }
-  .diet-bar.stuck { border-bottom-color: var(--border); box-shadow: 0 8px 20px var(--shadow); }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .chip {
+  h1 { margin: 0 0 4px; font-size: clamp(1.125rem, 3vw, 1.4rem); line-height: 1.2; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  .menu-date, #weather { color: var(--muted); font-size: .8125rem; }
+  #weather {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font: inherit;
-    font-size: 0.92rem;
-    line-height: 1.2;
-    padding: 7px 12px;
-    color: var(--text);
-    background: var(--card-bg);
+    margin-top: 5px;
+    padding: 3px 9px;
     border: 1px solid var(--border);
     border-radius: 999px;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    background: var(--surface);
   }
-  .chip:hover { border-color: var(--accent); }
-  .chip:active { transform: scale(0.97); }
-  .chip:focus-visible, .sort select:focus-visible, .pick-btn:focus-visible {
-    outline: 2px solid var(--accent-2);
-    outline-offset: 2px;
+  .weather-condition { color: var(--heading); font-weight: 600; }
+  .weather-range {
+    padding-inline-start: 6px;
+    border-inline-start: 1px solid var(--border);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
-  .chip[aria-pressed="true"] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--chip-on-text);
-    font-weight: 600;
-  }
-  .chip .count {
-    font-size: 0.78rem;
-    min-width: 1.4em;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: var(--tag-bg);
-    color: var(--text);
-    text-align: center;
-    font-weight: 600;
-  }
-  .chip[aria-pressed="true"] .count { background: rgba(255, 255, 255, 0.28); color: inherit; }
-  .chip.empty { opacity: 0.55; }
-  .bar-row {
+  .line-icon { width: 1em; height: 1em; flex: none; }
+  .diet-bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px 12px;
-    margin-top: 8px;
-    font-size: 0.85rem;
-    color: var(--muted);
+    gap: 6px;
+    margin: 6px 0;
+    padding: 6px 0;
+    background: var(--bg);
   }
-  .sort select {
-    font: inherit;
+  button, summary { cursor: pointer; }
+  button {
+    min-height: 36px;
+    padding: 4px 9px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
     color: var(--text);
-    background: var(--card-bg);
+    font: 600 .8125rem/1.2 system-ui, sans-serif;
+  }
+  .diet-bar button { display: inline-flex; align-items: center; gap: 4px; }
+  button:hover, button[aria-pressed="true"] { background: var(--active); }
+  button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hidden-restaurants { margin: 12px 0 0; color: var(--muted); font-size: .875rem; }
+  .hidden-restaurants ul { margin-top: 4px; }
+  .hidden-restaurants li { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .restaurants-grid { display: grid; gap: 8px; align-items: start; }
+  .restaurant-card {
+    min-width: 0;
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 3px 6px;
-    margin-left: 4px;
+    background: var(--surface);
+    background: color-mix(in srgb, var(--tint) var(--tint-strength), var(--surface));
+    overflow-wrap: anywhere;
+    scroll-margin-top: var(--diet-bar-height, 0px);
   }
-  .picks {
-    margin: 16px 0 4px;
-    padding: 12px 14px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--accent-2);
-    border-radius: 10px;
-    box-shadow: 0 10px 26px var(--shadow);
-  }
-  .picks h3 { margin: 0 0 8px; font-size: 1rem; color: var(--accent-2); }
-  .picks ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-  .picks li { all: unset; display: block; }
-  .picks li::before { content: none; }
-  .pick-btn {
-    all: unset;
-    box-sizing: border-box;
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-    width: 100%;
-    cursor: pointer;
-    padding: 4px 6px;
-    border-radius: 6px;
-    line-height: 1.4;
-  }
-  .pick-btn:hover { background: var(--tag-bg); }
-  .pick-btn .badge { flex-shrink: 0; }
-  .pick-btn .where { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
-  .pick-btn .what { flex: 1 1 auto; min-width: 0; }
-  li[data-course].dimmed, li.category-item.dimmed > .category-label { opacity: 0.35; }
-  li[data-course] { transition: opacity 0.2s; }
-  li.pick::before { content: "★"; color: var(--accent); }
-  li.pick .dish { font-weight: 600; }
-  li.flash { animation: flash 1.4s ease-out; }
-  @keyframes flash { 0%, 30% { background: var(--tag-bg); } 100% { background: var(--card-bg); } }
-  ul.sub-list li.flash { animation-name: flash-sub; }
-  @keyframes flash-sub { 0%, 30% { background: var(--tag-bg); } 100% { background: transparent; } }
-  .match-note {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 0 8px;
-    border-radius: 999px;
-    background: var(--tag-bg);
-    color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-    vertical-align: middle;
-  }
-  .match-note[hidden] { display: none; }
-  @media (max-width: 600px) {
-    .pick-btn { flex-wrap: wrap; row-gap: 0; }
-    .pick-btn .what { flex-basis: calc(100% - 2.5em); }
-    .pick-btn .where { flex-basis: 100%; padding-left: 2em; white-space: normal; }
-  }
-  .grid-divider {
-    grid-column: 1 / -1;
+  .restaurant-card.pinned { border-color: var(--accent); }
+  .card-header {
+    position: sticky;
+    top: var(--diet-bar-height, 0px);
+    z-index: 1;
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin: 28px 0 0;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 7px 7px 0 0;
+    background: inherit;
+    cursor: pointer;
+  }
+  h2 { margin: 0; color: var(--heading); font-size: .9375rem; line-height: 1.25; }
+  h2 a { color: inherit; text-decoration-color: var(--border); text-underline-offset: 2px; }
+  h2 a:hover { text-decoration-color: var(--accent); }
+  .card-actions { display: flex; flex: none; gap: 4px; }
+  .card-actions button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    min-height: 32px;
+    padding: 0;
+    background: transparent;
     color: var(--muted);
-    font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
-  .grid-divider::after { content: ""; flex: 1; border-top: 1px dashed var(--border); }
-  .restaurant-card.no-match h2 { opacity: 0.6; box-shadow: none; }
-  /* Phone: one swipeable row of chips; once the bar sticks while scrolling,
-     shrink it to icons only (the active chip keeps its label) and hide the
-     status/sort row so the menus get the vertical space. */
-  @media (max-width: 600px) {
-    .diet-bar { padding: 8px 16px; }
-    .chips {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      margin: 0 -16px;
-      padding: 2px 16px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip { flex-shrink: 0; }
-    .bar-row { margin-top: 6px; }
-    .diet-bar.stuck { padding: 5px 16px; }
-    .diet-bar.stuck .chips { gap: 6px; }
-    .diet-bar.stuck .chip { padding: 5px 9px; gap: 4px; }
-    .diet-bar.stuck .chip .count { display: none; }
-    .diet-bar.stuck .chip:not([aria-pressed="true"]) .label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-    .diet-bar.stuck .bar-row { display: none; }
+  .card-actions button[aria-pressed="true"] { color: var(--accent); }
+  .card-actions button[aria-pressed="true"] .pin-head { fill: currentColor; }
+  .card-actions button:hover, .card-actions button[aria-pressed="true"] { background: var(--active); }
+  .fold-menu[aria-expanded="true"] .line-icon { transform: rotate(180deg); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .restaurant-card > ul, .card-menu > ul { border-top: 1px solid var(--border); padding: 3px 8px; }
+  li[data-course] { display: flex; align-items: baseline; gap: 6px; padding: 3px 0; }
+  li[data-course] + li[data-course] { border-top: 1px solid var(--border); }
+  .dish { flex: 1; min-width: 0; color: var(--dish-text); }
+  .tags { flex: 0 0 auto; max-width: 30%; font-size: .8125rem; text-align: end; }
+  .category-item + .category-item { border-top: 1px solid var(--border); }
+  .category-item { padding: 4px 0; }
+  .category-label { color: var(--accent); font-weight: 650; font-size: .8125rem; }
+  .sub-list { padding-inline-start: 8px; }
+  .sub-list li[data-course] + li[data-course] { border-top: 0; }
+  .filter-note, footer { font-size: .875rem; color: var(--muted); }
+  .filter-note { padding: 0 8px 5px; }
+  footer { margin-top: 12px; }
+  @media (min-width: 48rem) {
+    .wrap { padding-inline: 18px; }
+    .restaurants-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    li.flash { animation: none; }
-    .chip, li[data-course] { transition: none; }
-  }
-  footer {
-    margin-top: 36px;
-    color: var(--muted);
-    font-size: 0.85rem;
-    text-align: center;
-  }
-  @media (min-width: 860px) {
-    .wrap { max-width: 1180px; }
-    .restaurants-grid { grid-template-columns: 1fr 1fr; gap: 8px 24px; }
-  }
-  @media (max-width: 480px) {
-    h1 { font-size: 1.35rem; }
-    h2 { font-size: 1.05rem; padding: 10px 12px; }
-    li { font-size: 0.95rem; padding: 9px 12px; }
+  @media (max-width: 32rem) {
+    .diet-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+    .diet-bar button { flex: none; }
   }
 </style>
 </head>
 <body>
-  <div class="wrap">
-<h1>🍱 Daily Lunch Menu — Leppävaara, Espoo</h1>
-<p><strong>Perjantai 04.12.2026</strong> (Friday)</p>
-<p><em>Last updated: 2026-12-04 03:29 (Europe/Helsinki)</em></p>
+  <main class="wrap">
+    <header class="page-header">
+      <button id="theme-toggle" type="button" hidden></button>
+      <h1>🍱 Daily Lunch Menu</h1>
+      <p class="menu-date">Leppävaara, Espoo · <time datetime="2026-12-04">Friday, 04.12.2026</time></p>
+      <p id="weather" aria-live="polite" hidden></p>
+    </header>
+    <div class="diet-bar" role="group" aria-label="Filter menus" hidden></div>
+    <p id="empty-menus" role="status" hidden></p>
 
 
 
@@ -383,16 +195,19 @@
 
 
 
-<div class="restaurants-grid"><section class="restaurant-card" data-order="0" data-restaurant="Comfort Hotel Sello"><h2>🏨 <a href="https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola">Comfort Hotel Sello</a></h2><ul>
+
+
+
+<div class="restaurants-grid"><section class="restaurant-card" data-buffet="true" data-restaurant="Comfort Hotel Sello"><h2>🏨 <a href="https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola">Comfort Hotel Sello</a></h2><ul>
 <li data-course="main" data-name="TGIBF! Burger buffet (Saatavilla myös gluteeniton sekä kasvisvaihtoehto)" data-price="14.00" data-tags="gf veg"><span class="dish">TGIBF! Burger buffet (L) (Saatavilla myös gluteeniton sekä kasvisvaihtoehto) — 14,00 €</span><span class="tags">🥬 🍔</span></li>
-</ul></section><section class="restaurant-card" data-order="1" data-restaurant="Ravintola Factory Leppävaara"><h2>🏭 <a href="https://ravintolafactory.com/lounasravintolat/ravintolat/espoo-leppavaara/">Ravintola Factory Leppävaara</a></h2><ul>
+</ul></section><section class="restaurant-card" data-buffet="true" data-restaurant="Ravintola Factory Leppävaara"><h2>🏭 <a href="https://ravintolafactory.com/lounasravintolat/ravintolat/espoo-leppavaara/">Ravintola Factory Leppävaara</a></h2><ul>
 <li data-course="main" data-name="New Orleansin gumbokeitto creme fraiche" data-tags="gf soup"><span class="dish">New Orleansin gumbokeitto (M+G+VS) creme fraiche (L+G)</span><span class="tags">🍲</span></li>
 <li data-course="main" data-name="Rapeat porsaanleikkeet ranskalaiset BBQ-dippi" data-tags="gf meat"><span class="dish">Rapeat porsaanleikkeet (M+G) ranskalaiset (VE+G) BBQ-dippi (M+G+VS)</span><span class="tags">🍟 🐖</span></li>
 <li data-course="main" data-name="Lyonin kanapata kirsikkatomaateilla ja basilikalla basmatiriisi" data-tags="gf meat"><span class="dish">Lyonin kanapata kirsikkatomaateilla ja basilikalla (L+G+VS) basmatiriisi (VE+G)</span><span class="tags">🐔 🍚</span></li>
 <li data-course="main" data-name="Factoryn lihaisa pyttipannu kananmunalla sinappi-kurkkusalaatti" data-tags="gf meat"><span class="dish">Factoryn lihaisa pyttipannu kananmunalla (M+G+VS) sinappi-kurkkusalaatti (VE+G)</span><span class="tags">🥗 🍖 🥚</span></li>
 <li data-course="main" data-name="Thaimaalainen pad thai -riisinuudeli-kasviswokki tofulla ja suolapähkinöillä (VE+G+VS+s…" data-tags="veg"><span class="dish">Thaimaalainen pad thai -riisinuudeli-kasviswokki tofulla ja suolapähkinöillä (VE+G+VS+sis. pähkinää)</span><span class="tags">🍚 🥬 🍜 🌰</span></li>
 <li data-course="minor" data-name="Kaneli-sokeroidut churrot vaniljajäätelö suklaakastike" data-tags=""><span class="dish">Kaneli-sokeroidut churrot (L) vaniljajäätelö (L+G) suklaakastike (L+G)</span><span class="tags">🍫 🍦</span></li>
-</ul></section><section class="restaurant-card" data-order="2" data-restaurant="Kathmandu Palace"><h2>🇳🇵 <a href="https://kathmandupalace.fi/en/lunch/?lang=en">Kathmandu Palace</a></h2><ul>
+</ul></section><section class="restaurant-card" data-restaurant="Kathmandu Palace"><h2>🇳🇵 <a href="https://kathmandupalace.fi/en/lunch/?lang=en">Kathmandu Palace</a></h2><ul>
 <li data-course="main" data-heat="3" data-name="TOFU CHILLI 🌶️🌶️🌶️" data-price="12.50" data-tags="gf spicy veg"><span class="dish">1.TOFU CHILLI (L,G) 🌶️🌶️🌶️ 12,50€ — Tofu and capsicum, onion, tomato in cumin soy-chilli sauce.</span><span class="tags">🍅</span></li>
 <li data-course="main" data-name="SAHI PANEER" data-price="13.00" data-tags="gf veg"><span class="dish">2.SAHI PANEER (G) 13,00€ — Paneer and honey in creamy tomato sauce</span></li>
 <li data-course="main" data-name="CHICKEN KORMA" data-price="13.50" data-tags="gf meat"><span class="dish">3.CHICKEN KORMA  (L,G) 13,50€ — Chicken fillet and cashew nuts in creamy coconut tomato curry sauce</span><span class="tags">🐔 🌰</span></li>
@@ -402,14 +217,14 @@
 </ol></span></li>
 <li data-course="main" data-name="MIXED LUNCH" data-price="14.50" data-tags=""><span class="dish">6.MIXED LUNCH 14,50€ — You can choose any two above dishes to make a single dish.</span></li>
 <li data-course="main" data-heat="2" data-name="TODAY’S SPECIAL-CHICKEN TIKKA MASALA 🌶️🌶️" data-price="15.50" data-tags="gf meat spicy"><span class="dish">7.TODAY’S SPECIAL-CHICKEN TIKKA MASALA (G) 🌶️🌶️ 15,50€ — Yoghurt marinated &amp; tandoori grilled chicken breast pieces in onion &amp; tomato masala sauce</span><span class="tags">🐔 🔥</span></li>
-</ul></section><section class="restaurant-card" data-order="3" data-restaurant="Ravintola Vermo (Ravilla)"><h2>🏇 <a href="https://vermo.fi/fi-fi/ravintolat/lounas/174/">Ravintola Vermo (Ravilla)</a></h2><ul>
+</ul></section><section class="restaurant-card" data-buffet="true" data-restaurant="Ravintola Vermo (Ravilla)"><h2>🏇 <a href="https://vermo.fi/fi-fi/ravintolat/lounas/174/">Ravintola Vermo (Ravilla)</a></h2><ul>
 <li data-course="main" data-name="Kermaista lohikeittoa" data-tags="fish gf soup"><span class="dish">Kermaista lohikeittoa (L, G)</span><span class="tags">🐟 🍲</span></li>
 <li data-course="main" data-name="Suussa sulavaa karamellipossua" data-tags="gf meat"><span class="dish">Suussa sulavaa karamellipossua (M, G)</span><span class="tags">🐖</span></li>
 <li data-course="main" data-name="Sweet and sour -kanaa" data-tags="gf meat"><span class="dish">Sweet and sour -kanaa (M, G)</span><span class="tags">🐔</span></li>
 <li data-course="main" data-name="Margherita-pannupizzaa" data-tags="gf"><span class="dish">Margherita-pannupizzaa (L, G)</span><span class="tags">🍕</span></li>
 <li data-course="minor" data-name="Jasmiini riisiä" data-tags="gf veg vegan"><span class="dish">Jasmiini riisiä (VE, G)</span><span class="tags">🍚</span></li>
 <li data-course="minor" data-name="Ravillan red velvet -kakkua" data-tags=""><span class="dish">Ravillan red velvet -kakkua (VL)</span><span class="tags">🍰</span></li>
-</ul></section><section class="restaurant-card" data-order="4" data-restaurant="Ravintola Base"><h2>🍽️ <a href="https://ravintolabase.fi/lounas/">Ravintola Base</a></h2><ul>
+</ul></section><section class="restaurant-card" data-restaurant="Ravintola Base"><h2>🍽️ <a href="https://ravintolabase.fi/lounas/">Ravintola Base</a></h2><ul>
 <li class="category-item"><span class="category-label">Lautasannos</span><ul class="sub-list">
 <li data-course="main" data-name="Kana-chilitäytteinen uuniperuna ja salaattia" data-price="14.00" data-tags="gf meat spicy"><span class="dish">Kana-chilitäytteinen uuniperuna ja salaattia (L, G) — 14,00 €</span><span class="tags">🐔 🥗 🥔</span></li>
 <li data-course="main" data-name="Basilikarisotto ja paistettua vuohenjuutsoa" data-price="14.00" data-tags="gf veg"><span class="dish">Basilikarisotto ja paistettua vuohenjuutsoa (L, G) — 14,00 €</span></li>
@@ -417,7 +232,7 @@
 <li class="category-item"><span class="category-label">Keittolounas</span><ul class="sub-list">
 <li data-course="main" data-name="Paahdettu valkosipulikeitto" data-price="12.00" data-tags="gf soup"><span class="dish">Paahdettu valkosipulikeitto (L, G) — 12,00 €</span><span class="tags">🍲</span></li>
 </ul></li>
-<li class="category-item"><span class="category-label">Buffetlounas</span><ul class="sub-list">
+<li class="category-item" data-buffet="true"><span class="category-label">Buffetlounas</span><ul class="sub-list">
 <li data-course="main" data-name="Paneroitu porsaanleike, kasviksia, kermaperunaa ja bearnaisekastiketta" data-price="14.00" data-tags="meat"><span class="dish">Paneroitu porsaanleike, kasviksia, kermaperunaa ja bearnaisekastiketta (L) — 14,00 €</span><span class="tags">🥬 🥔 🐖</span></li>
 </ul></li>
 <li class="category-item"><span class="category-label">A la carte - alkuruoka</span><ul class="sub-list">
@@ -439,7 +254,7 @@
 <li class="category-item"><span class="category-label">Menu</span><ul class="sub-list">
 <li data-course="minor" data-name="Menu" data-price="49.00" data-tags=""><span class="dish">Menu — 49,00 €</span></li>
 </ul></li>
-</ul></section><section class="restaurant-card" data-order="5" data-restaurant="Restaurant &amp; Café SooS"><h2>☕ <a href="https://juvenes.fi/en/restaurant-cafe-soos/">Restaurant &amp; Café SooS</a></h2><ul>
+</ul></section><section class="restaurant-card" data-buffet="true" data-restaurant="Restaurant &amp; Café SooS"><h2>☕ <a href="https://juvenes.fi/en/restaurant-cafe-soos/">Restaurant &amp; Café SooS</a></h2><ul>
 <li class="category-item"><span class="category-label">Lounas</span><ul class="sub-list">
 <li data-course="main" data-name="Info!: Lounas 11-13" data-tags=""><span class="dish">Info!: Lounas 11-13</span></li>
 <li data-course="minor" data-name="Aamiainen: Päivän puuro" data-tags=""><span class="dish">Aamiainen: Päivän puuro</span></li>
@@ -455,7 +270,7 @@
 <li class="category-item"><span class="category-label">Salad and soup</span><ul class="sub-list">
 <li data-course="main" data-name="Closed: Keitto ja delisalaatti tauolla" data-tags="soup veg"><span class="dish">Closed: Keitto ja delisalaatti tauolla</span><span class="tags">🍲 🥗</span></li>
 </ul></li>
-</ul></section><section class="restaurant-card" data-order="6" data-restaurant="Dylan Lepuski"><h2>🥗 <a href="https://www.dylan.fi/lepuski">Dylan Lepuski</a></h2><ul>
+</ul></section><section class="restaurant-card" data-buffet="true" data-restaurant="Dylan Lepuski"><h2>🥗 <a href="https://www.dylan.fi/lepuski">Dylan Lepuski</a></h2><ul>
 <li class="category-item"><span class="category-label">Keitto ja salaatti</span><ul class="sub-list">
 <li data-course="main" data-name="Dylanin legendaarinen runsas salaattipöytä, päivän keitto ja Lepuskin hapanjuurifocaccia" data-price="12.50" data-tags="basic soup veg"><span class="dish">Dylanin legendaarinen runsas salaattipöytä, päivän keitto ja Lepuskin hapanjuurifocaccia — 12,50 €</span><span class="tags">🍲 🥗</span></li>
 </ul></li>
@@ -476,7 +291,7 @@
 <li data-course="minor" data-name="Banaani-moccapalat" data-tags=""><span class="dish">Banaani-moccapalat (L, KM)</span></li>
 <li data-course="minor" data-name="Vastajauhettu kahvi" data-tags=""><span class="dish">Vastajauhettu kahvi</span></li>
 </ul></li>
-</ul></section><section class="restaurant-card" data-order="7" data-restaurant="Ravintola Fortezza"><h2>🏰 <a href="https://ravintolapalvelut.iss.fi/fortezza/">Ravintola Fortezza</a></h2><ul>
+</ul></section><section class="restaurant-card" data-buffet="true" data-restaurant="Ravintola Fortezza"><h2>🏰 <a href="https://ravintolapalvelut.iss.fi/fortezza/">Ravintola Fortezza</a></h2><ul>
 <li class="category-item"><span class="category-label">Keitto &amp; Verde — 11,90 €</span><ul class="sub-list">
 <li data-course="main" data-name="Kasvissosekeitto" data-price="11.90" data-tags="gf soup veg"><span class="dish">Kasvissosekeitto (L, G)</span><span class="tags">🍲 🥬</span></li>
 <li data-course="main" data-name="Runsas ja raikas Fortezzan salaattipöytä" data-price="11.90" data-tags="basic veg"><span class="dish">Runsas ja raikas Fortezzan salaattipöytä</span><span class="tags">🥗</span></li>
@@ -490,22 +305,22 @@
 <li class="category-item"><span class="category-label">Erityisruokavaliot</span><ul class="sub-list">
 <li data-course="main" data-name="Erityisruokavaliot ja allergiat huomioidaan keittiössä. Mikäli listalla ei ole suoraan…" data-tags=""><span class="dish">Erityisruokavaliot ja allergiat huomioidaan keittiössä. Mikäli listalla ei ole suoraan sinulle sopivaa ruokaa, kysy rohkeasti.</span></li>
 </ul></li>
-</ul></section><section class="restaurant-card" data-order="8" data-restaurant="Mezza Restaurant"><h2>🧆 <a href="https://mezza.fi/lounas/">Mezza Restaurant</a></h2><ul>
+</ul></section><section class="restaurant-card" data-buffet="true" data-restaurant="Mezza Restaurant"><h2>🧆 <a href="https://mezza.fi/lounas/">Mezza Restaurant</a></h2><ul>
 <li data-course="none"><span class="dish">⚠️ Menu unavailable right now — see the <a href="https://mezza.fi/lounas/">website</a> directly. (today's menu not published on the website)</span></li>
-</ul></section><section class="restaurant-card" data-order="9" data-restaurant="Food &amp; Co Quartetto Plus"><h2>🎻 <a href="https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/espoo/quartetto-plus/">Food &amp; Co Quartetto Plus</a></h2><ul>
-<li class="category-item"><span class="category-label">Lounas buffet — 13,70 €</span><ul class="sub-list">
+</ul></section><section class="restaurant-card" data-buffet="true" data-restaurant="Food &amp; Co Quartetto Plus"><h2>🎻 <a href="https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/espoo/quartetto-plus/">Food &amp; Co Quartetto Plus</a></h2><ul>
+<li class="category-item" data-buffet="true"><span class="category-label">Lounas buffet — 13,70 €</span><ul class="sub-list">
 <li data-course="minor" data-name="Kasvispiirakka" data-price="13.70" data-tags="veg"><span class="dish">Kasvispiirakka (A, L)</span><span class="tags">🥬</span></li>
 <li data-course="main" data-name="Possunleike keittiön tapaan, metsäsienikastiketta ja kermaperunoita" data-price="13.70" data-tags="meat"><span class="dish">Possunleike keittiön tapaan (A, L, M), metsäsienikastiketta (*, A, G, ILM, L) ja kermaperunoita (A, G, ILM, L)</span><span class="tags">🐖 🍄‍🟫</span></li>
 <li data-course="main" data-name="Päivän pizza" data-price="13.70" data-tags=""><span class="dish">Päivän pizza ()</span><span class="tags">🍕</span></li>
 <li data-course="main" data-name="Päivän jälkiruoka" data-price="13.70" data-tags=""><span class="dish">Päivän jälkiruoka ()</span><span class="tags">🍰</span></li>
 </ul></li>
-<li class="category-item"><span class="category-label">Punnittava Fresh buffet 18,90 €/kg — 18,90 €/kg</span><ul class="sub-list">
+<li class="category-item" data-buffet="true"><span class="category-label">Punnittava Fresh buffet 18,90 €/kg — 18,90 €/kg</span><ul class="sub-list">
 <li data-course="minor" data-name="Broileria" data-tags="meat"><span class="dish">Broileria ()</span><span class="tags">🐔</span></li>
 <li data-course="minor" data-name="Broileria" data-tags="meat"><span class="dish">Broileria ()</span><span class="tags">🐔</span></li>
 <li data-course="minor" data-name="Nyhtökaura" data-tags="veg"><span class="dish">Nyhtökaura ()</span></li>
 <li data-course="minor" data-name="Juusto" data-tags="veg"><span class="dish">Juusto ()</span><span class="tags">🧀</span></li>
 </ul></li>
-</ul></section><section class="restaurant-card" data-order="10" data-restaurant="Tastory Q4A"><h2>🏢 <a href="https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/tastory/kaupungit/espoo/q4a/">Tastory Q4A</a></h2><ul>
+</ul></section><section class="restaurant-card" data-buffet="true" data-restaurant="Tastory Q4A"><h2>🏢 <a href="https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/tastory/kaupungit/espoo/q4a/">Tastory Q4A</a></h2><ul>
 <li data-course="main" data-name="Herkkusienikeittoa" data-tags="gf soup veg"><span class="dish">Herkkusienikeittoa (A, G, ILM, L)</span><span class="tags">🍲 🍄‍🟫</span></li>
 <li data-course="main" data-name="Härkisnachopeltiä, kevätsipulia ja korianteria" data-tags="veg"><span class="dish">Härkisnachopeltiä, kevätsipulia ja korianteria (A, L, VS)</span><span class="tags">🫘</span></li>
 <li data-course="main" data-name="Meetvurstipannupizzaa ja ananasta" data-tags=""><span class="dish">Meetvurstipannupizzaa ja ananasta (A, L)</span><span class="tags">🍕</span></li>
@@ -513,361 +328,350 @@
 <li data-course="main" data-name="Broileripannupizzaa, ananasta &amp; paprikaa" data-tags="meat"><span class="dish">Broileripannupizzaa, ananasta &amp; paprikaa (A, L)</span><span class="tags">🐔 🍕</span></li>
 <li data-course="main" data-name="Satokauden kasviksia" data-tags="gf veg vegan"><span class="dish">Satokauden kasviksia (G, L, M, Veg)</span><span class="tags">🥬</span></li>
 <li data-course="minor" data-name="Food &amp; Co Jäätelöbuffet" data-tags="gf"><span class="dish">Food &amp; Co Jäätelöbuffet (A, G, L)</span><span class="tags">🍦</span></li>
-</ul></section><section class="restaurant-card" data-order="11" data-restaurant="Nepal Palace"><h2>🏔️ <a href="https://nepalpalace.fi/en/lunch/">Nepal Palace</a></h2><ul>
+</ul></section><section class="restaurant-card" data-restaurant="Nepal Palace"><h2>🏔️ <a href="https://nepalpalace.fi/en/lunch/">Nepal Palace</a></h2><ul>
 <li data-course="none"><span class="dish">⚠️ Menu unavailable right now — see the <a href="https://nepalpalace.fi/en/lunch/">website</a> directly. (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))</span></li>
 </ul></section></div>
-    <footer>Generated automatically on weekday mornings. Diet tags are guessed from the menu text and
-      diet codes (VE, G, …) — always check allergies with the restaurant.</footer>
-  </div>
+    <details class="hidden-restaurants" hidden>
+      <summary>Hidden restaurants</summary>
+      <ul></ul>
+    </details>
+    <footer>Diet labels are estimated. Check allergens with the restaurant.
+      Weather by <a href="https://open-meteo.com/">Open-Meteo</a>.</footer>
+  </main>
 <script>
-(function () {
+(() => {
   "use strict";
-  var FILTERS = [
-    { id: "all", icon: "🍽️", label: "All" },
-    { id: "vegan", icon: "🌱", label: "Vegan" },
-    { id: "veg", icon: "🥬", label: "Vegetarian" },
-    { id: "meat", icon: "🥩", label: "Meat lover" },
-    { id: "fish", icon: "🐟", label: "Fish & seafood" },
-    { id: "gf", icon: "🌾", label: "Gluten-free" },
-    { id: "soup", icon: "🍲", label: "Soup" },
-    { id: "spicy", icon: "🌶️", label: "Spicy" }
-  ];
-  var SORTS = [
-    { id: "rec", label: "⭐ Recommended" },
-    { id: "original", label: "Original order" },
-    { id: "cheap", label: "Cheapest first" }
-  ];
-  var STORE_KEY = "daily-menu-filter";
 
-  var grid = document.querySelector(".restaurants-grid");
-  if (!grid) return;
-
-  // ---- Read the dish data written by fetch_menus.py --------------------------
-  var restaurants = Array.prototype.map.call(grid.querySelectorAll(".restaurant-card"), function (card) {
-    var r = { card: card, order: Number(card.dataset.order), name: card.dataset.restaurant || "" };
-    r.dishes = Array.prototype.filter.call(card.querySelectorAll("li[data-course]"), function (li) {
-      return li.dataset.course !== "none";
-    }).map(function (li) {
-      return {
-        li: li,
-        r: r,
-        tags: (li.dataset.tags || "").split(" ").filter(Boolean),
-        main: li.dataset.course === "main",
-        price: li.dataset.price ? Number(li.dataset.price) : null,
-        heat: Number(li.dataset.heat || 0),
-        name: li.dataset.name || li.textContent.trim()
-      };
-    });
-    r.available = r.dishes.length > 0;
-    var h2 = card.querySelector("h2");
-    r.note = document.createElement("span");
-    r.note.className = "match-note";
-    r.note.hidden = true;
-    if (h2) h2.appendChild(r.note);
-    return r;
-  });
-  var allDishes = [].concat.apply([], restaurants.map(function (r) { return r.dishes; }));
-
-  function matches(d, f) { return f === "all" || d.tags.indexOf(f) !== -1; }
-
-  // ---- Recommendation scoring -----------------------------------------------
-  // A matching main course is worth 10; sides/desserts much less. Small nudges
-  // for lunch-friendly prices, red meat (meat lovers) and chili count (spicy).
-  function dishScore(d, f) {
-    if (!matches(d, f)) return null;
-    var s = d.main ? 10 : 3;
-    if (d.main && d.price !== null) s += Math.max(-2, Math.min(2, (14 - d.price) * 0.5));
-    if (f === "meat" && d.tags.indexOf("redmeat") !== -1) s += 2;
-    if (f === "spicy") s += d.heat;
-    if (d.tags.indexOf("basic") !== -1) s -= 3;  // a salad bar is rarely the highlight
-    return s;
-  }
-
-  function restaurantScore(r, f) {
-    if (!r.available) return -1;
-    if (f === "all") {
-      // Variety: how many kinds of main course (veg / meat / fish / soup) are on offer.
-      var kinds = ["veg", "meat", "fish", "soup"].filter(function (k) {
-        return r.dishes.some(function (d) { return d.main && d.tags.indexOf(k) !== -1; });
-      }).length;
-      var mains = r.dishes.filter(function (d) { return d.main; }).length;
-      return kinds * 4 + Math.min(mains, 6) + avgPriceBonus(r);
-    }
-    var scores = r.dishes.map(function (d) { return dishScore(d, f); })
-      .filter(function (s) { return s !== null; })
-      .sort(function (a, b) { return b - a; });
-    // Best dish counts fully, then diminishing returns for more choice.
-    return (scores[0] || 0) + 0.5 * (scores[1] || 0) + 0.25 * (scores[2] || 0);
-  }
-
-  function avgPriceBonus(r) {
-    var prices = r.dishes.filter(function (d) { return d.main && d.price !== null && d.price < 25; })
-      .map(function (d) { return d.price; });
-    if (!prices.length) return 0;
-    var avg = prices.reduce(function (a, b) { return a + b; }, 0) / prices.length;
-    return Math.max(-2, Math.min(2, (14 - avg) * 0.5));
-  }
-
-  function cheapest(r, f) {
-    var prices = r.dishes.filter(function (d) { return d.main && d.price !== null && matches(d, f); })
-      .map(function (d) { return d.price; });
-    return prices.length ? Math.min.apply(null, prices) : Infinity;
-  }
-
-  function bestDish(dishes, f) {
-    var best = null, bestScore = -Infinity;
-    dishes.forEach(function (d) {
-      var s = dishScore(d, f);
-      if (s !== null && s > bestScore) { best = d; bestScore = s; }
-    });
-    return best;
-  }
-
-  // ---- Build the toolbar ----------------------------------------------------
-  var bar = document.createElement("div");
-  bar.className = "diet-bar";
-  var chipsEl = document.createElement("div");
-  chipsEl.className = "chips";
-  chipsEl.setAttribute("role", "group");
-  chipsEl.setAttribute("aria-label", "Filter dishes");
-  var chipEls = {};
-  FILTERS.forEach(function (f) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip";
-    b.dataset.filter = f.id;
-    var count = allDishes.filter(function (d) { return matches(d, f.id); }).length;
-    b.innerHTML = "<span aria-hidden=\"true\"></span><span class=\"label\"></span>";
-    b.firstChild.textContent = f.icon;
-    b.children[1].textContent = f.label;
-    b.title = f.label;
-    if (f.id !== "all") {
-      var c = document.createElement("span");
-      c.className = "count";
-      c.textContent = count;
-      c.setAttribute("aria-label", count + " dishes");
-      b.appendChild(c);
-      if (!count) b.classList.add("empty");
-    }
-    b.addEventListener("click", function () { state.filter = f.id; update(true); });
-    chipsEl.appendChild(b);
-    chipEls[f.id] = b;
-  });
-  bar.appendChild(chipsEl);
-
-  var row = document.createElement("div");
-  row.className = "bar-row";
-  var status = document.createElement("span");
-  status.setAttribute("aria-live", "polite");
-  var sortLabel = document.createElement("label");
-  sortLabel.className = "sort";
-  sortLabel.textContent = "Sort:";
-  var select = document.createElement("select");
-  SORTS.forEach(function (s) {
-    var o = document.createElement("option");
-    o.value = s.id;
-    o.textContent = s.label;
-    select.appendChild(o);
-  });
-  select.addEventListener("change", function () { state.sort = select.value; update(true); });
-  sortLabel.appendChild(select);
-  row.appendChild(status);
-  row.appendChild(sortLabel);
-  bar.appendChild(row);
-
-  var picks = document.createElement("section");
-  picks.className = "picks";
-  picks.setAttribute("aria-label", "Today's picks");
-
-  grid.parentNode.insertBefore(bar, grid);
-  grid.parentNode.insertBefore(picks, grid);
-
-  var divider = document.createElement("div");
-  divider.className = "grid-divider";
-
-  // Shadow on the sticky bar once it is stuck to the top (on phones it also
-  // shrinks). A spacer after the bar makes up the height it loses, so the page
-  // layout doesn't move — otherwise scroll anchoring nudges the page back up,
-  // un-sticks the bar and it flips between the two sizes while scrolling slowly.
-  if ("IntersectionObserver" in window) {
-    var sentinel = document.createElement("div");
-    var spacer = document.createElement("div");
-    spacer.setAttribute("aria-hidden", "true");
-    bar.parentNode.insertBefore(sentinel, bar);
-    bar.parentNode.insertBefore(spacer, bar.nextSibling);
-    new IntersectionObserver(function (entries) {
-      var stuck = !entries[0].isIntersecting;
-      if (stuck === bar.classList.contains("stuck")) return;
-      var before = bar.offsetHeight;
-      bar.classList.toggle("stuck", stuck);
-      spacer.style.height = stuck ? Math.max(0, before - bar.offsetHeight) + "px" : "";
-      revealActiveChip();
-    }).observe(sentinel);
-  }
-
-  // Keep the selected chip visible in the swipeable chip row (phone layout).
-  function revealActiveChip() {
-    var chip = chipEls[state.filter];
-    if (!chip || chipsEl.scrollWidth <= chipsEl.clientWidth) return;
-    var left = chip.offsetLeft - chipsEl.offsetLeft;
-    var right = left + chip.offsetWidth;
-    if (left < chipsEl.scrollLeft + 16) chipsEl.scrollLeft = left - 16;
-    else if (right > chipsEl.scrollLeft + chipsEl.clientWidth - 28) {
-      chipsEl.scrollLeft = right - chipsEl.clientWidth + 28;
-    }
-  }
-
-  // ---- State (URL hash > saved choice > default) ----------------------------
-  var state = { filter: "all", sort: "rec" };
-  var validFilter = function (id) { return FILTERS.some(function (f) { return f.id === id; }); };
-  var validSort = function (id) { return SORTS.some(function (s) { return s.id === id; }); };
+  const filters = new Map([
+    ["all", "All"], ["vegan", "Vegan"], ["veg", "Vegetarian"],
+    ["meat", "Meat"], ["fish", "Fish & seafood"], ["gf", "Gluten-free"],
+    ["soup", "Soup"], ["spicy", "Spicy"]
+  ]);
+  const filterIcons = {
+    all: "🍽️", vegan: "🌱", veg: "🥬", meat: "🥩", fish: "🐟",
+    gf: "🌾", soup: "🍲", spicy: "🌶️"
+  };
+  const storageKey = "daily-menu-filter";
+  let saved = {};
   try {
-    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-    if (validFilter(saved.filter)) state.filter = saved.filter;
-    if (validSort(saved.sort)) state.sort = saved.sort;
-  } catch (e) { /* storage unavailable: use defaults */ }
-  var fromHash = decodeURIComponent(location.hash.slice(1));
-  if (validFilter(fromHash)) state.filter = fromHash;
+    saved = JSON.parse(localStorage.getItem(storageKey)) || {};
+  } catch {
+    // Use defaults if storage is unavailable or invalid.
+  }
+  const pinned = new Set(Array.isArray(saved.pinned) ? saved.pinned : []);
+  const hidden = new Set(Array.isArray(saved.hidden) ? saved.hidden : []);
+  const collapsed = new Set(Array.isArray(saved.collapsed) ? saved.collapsed : []);
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+  let theme = ["light", "dark"].includes(saved.theme) ? saved.theme : undefined;
+  if (theme) document.documentElement.dataset.theme = theme;
+  const hashFilter = () => location.hash.slice(1);
+  let filter = filters.has(hashFilter()) ? hashFilter() : saved.filter;
+  if (!filters.has(filter)) filter = "all";
 
-  // ---- Render ---------------------------------------------------------------
-  function update(userAction) {
-    var f = state.filter;
-    var filterInfo = FILTERS.filter(function (x) { return x.id === f; })[0];
-    select.value = state.sort;
-    Object.keys(chipEls).forEach(function (id) {
-      chipEls[id].setAttribute("aria-pressed", String(id === f));
-    });
+  const grid = document.querySelector(".restaurants-grid");
+  const toolbar = document.querySelector(".diet-bar");
+  const hiddenPanel = document.querySelector(".hidden-restaurants");
+  const hiddenList = hiddenPanel.querySelector("ul");
+  const empty = document.querySelector("#empty-menus");
 
-    // Fade dishes that don't match, star the best dish per restaurant.
-    var matchCount = 0;
-    restaurants.forEach(function (r) {
-      var n = 0;
-      r.dishes.forEach(function (d) {
-        var m = matches(d, f);
-        if (m) n++;
-        d.li.classList.toggle("dimmed", !m);
-        d.li.classList.remove("pick");
-      });
-      r.matches = n;
-      matchCount += n;
-      r.score = restaurantScore(r, f);
-      if (f !== "all") {
-        var best = bestDish(r.dishes, f);
-        if (best) best.li.classList.add("pick");
-      }
-      r.card.querySelectorAll("li.category-item").forEach(function (cat) {
-        var leaves = cat.querySelectorAll("li[data-course]");
-        var allDim = leaves.length > 0 && Array.prototype.every.call(leaves, function (li) {
-          return li.classList.contains("dimmed");
-        });
-        cat.classList.toggle("dimmed", allDim);
-      });
-      var hasMatch = f === "all" ? r.available : n > 0;
-      r.card.classList.toggle("no-match", !hasMatch);
-      r.note.hidden = f === "all" || n === 0;
-      r.note.textContent = n === 1 ? "1 match" : n + " matches";
-    });
-
-    // Order: matching restaurants first (sorted), then the rest under a divider.
-    var cmp = {
-      rec: function (a, b) { return b.score - a.score || a.order - b.order; },
-      original: function (a, b) { return a.order - b.order; },
-      cheap: function (a, b) {
-        return cheapest(a, f) - cheapest(b, f) || b.score - a.score || a.order - b.order;
-      }
-    }[state.sort];
-    var hit = restaurants.filter(function (r) { return !r.card.classList.contains("no-match"); }).sort(cmp);
-    var miss = restaurants.filter(function (r) { return r.card.classList.contains("no-match"); })
-      .sort(function (a, b) { return Number(b.available) - Number(a.available) || a.order - b.order; });
-    hit.forEach(function (r) { grid.appendChild(r.card); });
-    if (miss.length) {
-      divider.textContent = f === "all" ? "Menu not available today" : "No " + filterInfo.label.toLowerCase() + " match today";
-      grid.appendChild(divider);
-      miss.forEach(function (r) { grid.appendChild(r.card); });
-    } else if (divider.parentNode) {
-      divider.parentNode.removeChild(divider);
-    }
-
-    status.textContent = f === "all"
-      ? allDishes.length + " dishes at " + restaurants.filter(function (r) { return r.available; }).length + " restaurants"
-      : matchCount + (matchCount === 1 ? " dish" : " dishes") + " at " + hit.length +
-        (hit.length === 1 ? " restaurant" : " restaurants");
-
-    renderPicks(f, filterInfo);
-    revealActiveChip();
-
-    if (userAction) {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
-      var hash = f === "all" ? location.pathname + location.search : "#" + f;
-      history.replaceState(null, "", hash);
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        filter, pinned: [...pinned], hidden: [...hidden], collapsed: [...collapsed], theme
+      }));
+    } catch {
+      // Preferences still apply for the current page.
     }
   }
 
-  function renderPicks(f, filterInfo) {
-    var list = [];
-    if (f === "all") {
-      // One highlight for each kind of eater, from different restaurants when possible.
-      var used = [];
-      [["veg", "🥬 Veggie"], ["meat", "🥩 Meat"], ["fish", "🐟 Fish"]].forEach(function (k) {
-        var mains = allDishes.filter(function (x) { return x.main; });
-        var fresh = mains.filter(function (x) { return used.indexOf(x.r) === -1; });
-        var d = bestDish(fresh, k[0]) || bestDish(mains, k[0]);
-        if (d) { list.push({ d: d, badge: k[1] }); used.push(d.r); }
-      });
-    } else {
-      // Top 3 matching dishes, at most one per restaurant.
-      var seen = [];
-      allDishes.map(function (d) { return { d: d, s: dishScore(d, f) }; })
-        .filter(function (x) { return x.s !== null; })
-        .sort(function (a, b) { return b.s - a.s || a.d.r.order - b.d.r.order; })
-        .forEach(function (x) {
-          if (list.length < 3 && seen.indexOf(x.d.r) === -1) {
-            seen.push(x.d.r);
-            list.push({ d: x.d, badge: ["🥇", "🥈", "🥉"][list.length] });
-          }
-        });
+  function button(label, action) {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.textContent = label;
+    element.addEventListener("click", action);
+    return element;
+  }
+
+  function lineIcon(paths) {
+    const namespace = "http://www.w3.org/2000/svg";
+    const icon = document.createElementNS(namespace, "svg");
+    icon.setAttribute("class", "line-icon");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("stroke", "currentColor");
+    icon.setAttribute("stroke-width", "1.7");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("stroke-linejoin", "round");
+    icon.setAttribute("aria-hidden", "true");
+    for (const shape of paths) {
+      const path = document.createElementNS(namespace, "path");
+      path.setAttribute("d", shape);
+      icon.append(path);
     }
-    picks.innerHTML = "";
-    picks.hidden = list.length === 0;
-    if (!list.length) return;
-    var h = document.createElement("h3");
-    h.textContent = f === "all" ? "⭐ Today's picks" : "⭐ Top " + filterInfo.label.toLowerCase() + " picks";
-    var ol = document.createElement("ol");
-    list.forEach(function (p) {
-      var li = document.createElement("li");
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pick-btn";
-      [["badge", p.badge], ["what", p.d.name], ["where", p.d.r.name + (p.d.price !== null ? " · " + p.d.price.toFixed(2).replace(".", ",") + " €" : "")]]
-        .forEach(function (part) {
-          var s = document.createElement("span");
-          s.className = part[0];
-          s.textContent = part[1];
-          btn.appendChild(s);
-        });
-      btn.addEventListener("click", function () { jumpTo(p.d.li); });
-      li.appendChild(btn);
-      ol.appendChild(li);
+    return icon;
+  }
+
+  const sunIcon = [
+    "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z",
+    "M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"
+  ];
+  const themeToggle = document.querySelector("#theme-toggle");
+  function nextTheme() {
+    return (theme ?? (systemTheme.matches ? "dark" : "light")) === "dark" ? "light" : "dark";
+  }
+  function renderThemeToggle() {
+    const next = nextTheme();
+    const label = "Switch to " + next + " mode";
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.title = label;
+    themeToggle.replaceChildren(lineIcon(next === "light" ? sunIcon : [
+      "M20.7 14.7A9 9 0 0 1 9.3 3.3a9 9 0 1 0 11.4 11.4z"
+    ]));
+  }
+  themeToggle.addEventListener("click", () => {
+    theme = nextTheme();
+    document.documentElement.dataset.theme = theme;
+    save();
+    renderThemeToggle();
+  });
+  systemTheme.addEventListener("change", renderThemeToggle);
+  renderThemeToggle();
+  themeToggle.hidden = false;
+
+  const chips = new Map();
+  for (const [id, label] of filters) {
+    const chip = button(label, () => {
+      filter = id;
+      history.replaceState(null, "", id === "all" ? location.pathname + location.search : "#" + id);
+      save();
+      renderMenus();
     });
-    picks.appendChild(h);
-    picks.appendChild(ol);
+    const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = filterIcons[id];
+    chip.prepend(icon);
+    chips.set(id, chip);
+    toolbar.append(chip);
   }
-
-  function jumpTo(li) {
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var y = li.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight - 16;
-    window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
-    li.classList.remove("flash");
-    void li.offsetWidth;
-    li.classList.add("flash");
+  toolbar.hidden = false;
+  function updateToolbarHeight() {
+    document.documentElement.style.setProperty("--diet-bar-height", toolbar.offsetHeight + "px");
   }
+  updateToolbarHeight();
+  new ResizeObserver(updateToolbarHeight).observe(toolbar);
 
-  window.addEventListener("hashchange", function () {
-    var id = decodeURIComponent(location.hash.slice(1));
-    if (validFilter(id) && id !== state.filter) { state.filter = id; update(false); }
+  const cardTints = [
+    "#e7ae54", "#80ace7", "#70b79c", "#b096dc",
+    "#df966c", "#61b8c5", "#a9b950", "#d788a5",
+    "#c18e63", "#8596db", "#89bd73", "#d184c4"
+  ];
+  const restaurants = [...grid.querySelectorAll(".restaurant-card")].map((card, index) => {
+    const name = card.dataset.restaurant;
+    const heading = card.querySelector("h2");
+    const id = heading.querySelector("a")?.getAttribute("href") || name;
+    const header = document.createElement("div");
+    header.className = "card-header";
+    heading.before(header);
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+    header.append(heading, actions);
+
+    const pin = button("Pin", () => {
+      if (pinned.has(id)) pinned.delete(id);
+      else pinned.add(id);
+      save();
+      renderPreferences();
+      if (card.hidden) chips.get(filter).focus();
+      else pin.focus();
+    });
+    pin.setAttribute("aria-label", "Pin " + name);
+    const pinIcon = lineIcon(["M9 4h6v6l3 4H6l3-4z", "M12 14v6"]);
+    pinIcon.firstElementChild.setAttribute("class", "pin-head");
+    pin.replaceChildren(pinIcon);
+    const hide = button("Hide", () => {
+      const visibleCards = [...grid.querySelectorAll(".restaurant-card:not([hidden])")];
+      const position = visibleCards.indexOf(card);
+      const nearbyCard = visibleCards[position + 1] || visibleCards[position - 1];
+      hidden.add(id);
+      save();
+      renderPreferences();
+      const focusTarget = nearbyCard?.querySelector(".fold-menu") || hiddenPanel.querySelector("summary");
+      focusTarget.focus();
+    });
+    hide.setAttribute("aria-label", "Hide " + name);
+    hide.title = "Hide " + name;
+    hide.replaceChildren(lineIcon(["M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9 5.4A10 10 0 0 1 12 5c5.5 0 9 7 9 7a18 18 0 0 1-2.1 3M6 7C4 9 3 12 3 12s3.5 7 9 7a9 9 0 0 0 4-1"]));
+    const menu = document.createElement("div");
+    menu.id = "restaurant-menu-" + index;
+    menu.className = "card-menu";
+    const note = document.createElement("p");
+    note.className = "filter-note";
+    menu.append(note);
+    const list = card.querySelector("ul");
+    if (list) menu.append(list);
+    card.append(menu);
+
+    const fold = button("Collapse menu", () => {
+      const wasSticky = header.getBoundingClientRect().top > card.getBoundingClientRect().top + 2;
+      if (collapsed.has(id)) collapsed.delete(id);
+      else collapsed.add(id);
+      save();
+      updateFold();
+      if (wasSticky && menu.hidden) card.scrollIntoView({ block: "start" });
+    });
+    fold.className = "fold-menu";
+    fold.setAttribute("aria-controls", menu.id);
+    fold.replaceChildren(lineIcon(["m6 9 6 6 6-6"]));
+    actions.append(pin, hide, fold);
+    header.addEventListener("click", event => {
+      if (!event.target.closest("a, button")) fold.click();
+    });
+
+    function updateFold() {
+      menu.hidden = collapsed.has(id);
+      fold.setAttribute("aria-expanded", !menu.hidden);
+      const label = (menu.hidden ? "Expand " : "Collapse ") + name + " menu";
+      fold.setAttribute("aria-label", label);
+      fold.title = label;
+    }
+
+    updateFold();
+    const dishes = [...card.querySelectorAll("li[data-tags]")];
+    const groups = [...card.querySelectorAll(".category-item")];
+    return { card, name, id, pin, note, dishes, groups };
   });
 
-  update(false);
+  function renderMenus() {
+    for (const [id, chip] of chips) chip.setAttribute("aria-pressed", id === filter);
+    for (const { card, id, note, dishes, groups } of restaurants) {
+      const buffet = card.dataset.buffet === "true";
+      const all = filter === "all";
+      const matches = dish => dish.dataset.tags.split(" ").includes(filter);
+      const hasMatch = dishes.some(matches);
+      const showFull = all || buffet || (pinned.has(id) && !hasMatch);
+      for (const dish of dishes) {
+        dish.hidden = !showFull && !dish.closest("[data-buffet]") && !matches(dish);
+      }
+      for (const group of groups) {
+        group.hidden = !showFull && !group.querySelector("li[data-tags]:not([hidden])");
+      }
+      const hasBuffetGroup = groups.some(group => group.dataset.buffet === "true" && !group.hidden);
+      card.hidden = hidden.has(id) || !(all || buffet || pinned.has(id) || hasMatch || hasBuffetGroup);
+      note.hidden = all || hasMatch || !dishes.length;
+      note.textContent = "No tagged match for " + filters.get(filter).toLowerCase() + ".";
+    }
+    // Alternate warm, blue, green and purple hues in the visible order.
+    // Neighbors are one slot apart across a row and two apart down a column.
+    const visibleCards = grid.querySelectorAll(".restaurant-card:not([hidden])");
+    visibleCards.forEach((card, index) => {
+      card.style.setProperty("--tint", cardTints[index % cardTints.length]);
+    });
+    empty.hidden = visibleCards.length > 0;
+    empty.textContent = "No restaurants to show.";
+    const chip = chips.get(filter);
+    if (toolbar.scrollWidth > toolbar.clientWidth) {
+      const chipBounds = chip.getBoundingClientRect();
+      const bounds = toolbar.getBoundingClientRect();
+      if (chipBounds.left < bounds.left || chipBounds.right > bounds.right) {
+        toolbar.scrollLeft += chipBounds.left - bounds.left;
+      }
+    }
+  }
+
+  function renderPreferences() {
+    const favorites = [];
+    const others = [];
+    hiddenList.replaceChildren();
+    for (const { card, name, id, pin } of restaurants) {
+      const isPinned = pinned.has(id);
+      pin.setAttribute("aria-pressed", isPinned);
+      pin.title = (isPinned ? "Unpin " : "Pin ") + name;
+      card.classList.toggle("pinned", isPinned);
+      (isPinned ? favorites : others).push(card);
+
+      if (hidden.has(id)) {
+        const item = document.createElement("li");
+        const restore = button("Show", () => {
+          hidden.delete(id);
+          save();
+          renderPreferences();
+          const focusTarget = hiddenList.querySelector("button") ||
+            (card.hidden ? chips.get(filter) : card.querySelector("h2 a"));
+          focusTarget.focus();
+        });
+        restore.setAttribute("aria-label", "Show " + name);
+        item.append(restore, name);
+        hiddenList.append(item);
+      }
+    }
+    grid.append(...favorites, ...others);
+    hiddenPanel.hidden = hiddenList.childElementCount === 0;
+    if (hiddenPanel.hidden) hiddenPanel.open = false;
+    renderMenus();
+  }
+
+  window.addEventListener("hashchange", () => {
+    const id = hashFilter();
+    filter = filters.has(id) ? id : "all";
+    renderMenus();
+  });
+  renderPreferences();
+
+  const weather = document.querySelector("#weather");
+  const forecast = new URL("https://api.open-meteo.com/v1/forecast");
+  forecast.search = new URLSearchParams({
+    latitude: "60.22",
+    longitude: "24.81",
+    timezone: "Europe/Helsinki",
+    forecast_days: "1",
+    daily: "weather_code,temperature_2m_min,temperature_2m_max"
+  });
+  function weatherCondition(code) {
+    const cloud = "M6 16a4 4 0 1 1 1-7.9 5.5 5.5 0 0 1 10.5 2A3 3 0 1 1 18 16z";
+    if (code === 0) {
+      return ["Clear", sunIcon];
+    }
+    if (code <= 2) return ["Partly cloudy", [cloud, "M8 3V1M3 5L1 3m12 0 1-2"]];
+    if (code === 3) return ["Overcast", [cloud]];
+    if (code <= 48) return ["Fog", [cloud, "M4 19h16m-13 3h10"]];
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
+      return [code === 71 ? "Light snow" : "Snow", ["M12 3v18M4 7l16 10M4 17 20 7M9 5l3 3 3-3m-6 14 3-3 3 3"]];
+    }
+    if (code >= 95) return ["Thunderstorms", [cloud, "m13 16-3 4h4l-2 3"]];
+    const rainLabels = {
+      51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
+      56: "Freezing drizzle", 57: "Freezing drizzle",
+      61: "Light rain", 63: "Rain", 65: "Heavy rain",
+      66: "Freezing rain", 67: "Freezing rain",
+      80: "Light showers", 81: "Showers", 82: "Heavy showers"
+    };
+    return [rainLabels[code] || "Rain", [cloud, "m8 18-2 3m7-3-2 3m7-3-2 3"]];
+  }
+  fetch(forecast)
+    .then(response => {
+      if (!response.ok) throw new Error("Forecast unavailable");
+      return response.json();
+    })
+    .then(({ daily }) => {
+      const min = daily.temperature_2m_min[0];
+      const max = daily.temperature_2m_max[0];
+      const code = daily.weather_code[0];
+      if (![min, max, code].every(Number.isFinite)) throw new Error("Incomplete forecast");
+      const [condition, paths] = weatherCondition(code);
+      const icon = lineIcon(paths);
+      const label = document.createElement("span");
+      label.className = "weather-condition";
+      label.textContent = condition;
+      const range = document.createElement("span");
+      range.className = "weather-range";
+      range.textContent = Math.round(min) + " to " + Math.round(max) + " °C";
+      weather.append(icon, label, " ", range);
+      weather.hidden = false;
+    })
+    .catch(() => {
+      weather.textContent = "Weather unavailable";
+      weather.hidden = false;
+    });
 })();
 </script>
 </body>

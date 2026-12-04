@@ -12,11 +12,13 @@ get a live URL), or read the plain-text [`MENU.md`](MENU.md).
 - [`scripts/fetch_menus.py`](scripts/fetch_menus.py) fetches each restaurant's lunch menu for
   today, tags noticeable ingredients (chicken 🐔, fish 🐟, soup 🍲, rice 🍚, vegetables 🥦, etc.)
   with an emoji, and writes [`MENU.md`](MENU.md) and [`index.html`](index.html).
-- The web page has **diet filters** (🌱 Vegan, 🥬 Vegetarian, 🥩 Meat lover, 🐟 Fish & seafood,
-  🌾 Gluten-free, 🍲 Soup, 🌶️ Spicy). Picking one fades the other dishes, stars the best dish per
-  restaurant, re-sorts restaurants by a recommendation score and shows today's top picks. Links like
-  `index.html#vegan` open with a filter pre-selected. Tags are guessed by `classify_dish()` from the
-  menus' diet codes (VE/Veg/V = vegan, G = gluten-free) and ingredient keywords, so they can be wrong.
+- **Diet filters** show matching individual dishes and keep buffet menus in full. Links like
+  `index.html#vegan` open with a filter pre-selected. The filters estimate matches from diet codes
+  and ingredient keywords. Set `buffet: true` in the restaurant configuration for full-menu buffets.
+- **Pin** keeps a restaurant at the top. **Hide** removes it from the list until you choose
+  **Show** under **Hidden restaurants** at the bottom. The chevron folds or unfolds each menu.
+  These settings persist in the current browser across menu updates.
+- The header shows today's weather and temperature range for Leppävaara from Open-Meteo.
 - A [GitHub Actions workflow](.github/workflows/update-menu.yml) runs the script automatically
   on weekday mornings (05:30 UTC) and commits the updated files, so the page is fresh before
   lunchtime. You can also trigger it manually from the *Actions* tab.

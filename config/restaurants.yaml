@@ -5,6 +5,7 @@
 #   url     - link to the restaurant's own lunch menu page (shown to users)
 #   parser  - which scraping strategy to use (see scripts/fetch_menus.py)
 #   emoji   - (optional) icon shown next to the restaurant name
+#   buffet  - (optional) keep the full menu visible under dish filters
 #
 # Supported parser values:
 #   comfort_sello     - sello.fi restaurant pages (date-keyed HTML blocks)
@@ -30,11 +31,13 @@
 
 restaurants:
   - name: "Comfort Hotel Sello"
+    buffet: true
     emoji: "🏨"
     url: "https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola"
     parser: "comfort_sello"
 
   - name: "Ravintola Factory Leppävaara"
+    buffet: true
     emoji: "🏭"
     url: "https://ravintolafactory.com/lounasravintolat/ravintolat/espoo-leppavaara/"
     parser: "ravintola_factory"
@@ -45,6 +48,7 @@ restaurants:
     parser: "kathmandu"
 
   - name: "Ravintola Vermo (Ravilla)"
+    buffet: true
     emoji: "🏇"
     url: "https://vermo.fi/fi-fi/ravintolat/lounas/174/"
     parser: "vermo"
@@ -57,6 +61,7 @@ restaurants:
     api_key: "53495fb8-35e8-4dd9-a758-abff56a2a296"
 
   - name: "Restaurant & Café SooS"
+    buffet: true
     emoji: "☕"
     url: "https://juvenes.fi/en/restaurant-cafe-soos/"
     parser: "jamix"
@@ -65,6 +70,7 @@ restaurants:
     jamix_language: "fi"
 
   - name: "Dylan Lepuski"
+    buffet: true
     emoji: "🥗"
     url: "https://www.dylan.fi/lepuski"
     parser: "lounastaja"
@@ -73,22 +79,26 @@ restaurants:
     api_key: "7e401791-d472-4ddb-bb11-bcdb9191ca92"
 
   - name: "Ravintola Fortezza"
+    buffet: true
     emoji: "🏰"
     url: "https://ravintolapalvelut.iss.fi/fortezza/"
     parser: "iss"
 
   - name: "Mezza Restaurant"
+    buffet: true
     emoji: "🧆"
     url: "https://mezza.fi/lounas/"
     parser: "mezza"
 
   - name: "Food & Co Quartetto Plus"
+    buffet: true
     emoji: "🎻"
     url: "https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/espoo/quartetto-plus/"
     parser: "compass"
     compass_cost_number: 3114
 
   - name: "Tastory Q4A"
+    buffet: true
     emoji: "🏢"
     url: "https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/tastory/kaupungit/espoo/q4a/"
     parser: "compass"
