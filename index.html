@@ -98,11 +98,12 @@
   .hidden-restaurants li { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
   .restaurants-grid { display: grid; gap: 12px; align-items: start; }
   .restaurant-card {
+    --card-fill: color-mix(in srgb, var(--tint, var(--surface)) var(--tint-strength), var(--surface));
     min-width: 0;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--surface);
-    background: color-mix(in srgb, var(--tint) var(--tint-strength), var(--surface));
+    background: var(--card-fill);
     overflow-wrap: anywhere;
     scroll-margin-top: var(--diet-bar-height, 0px);
   }
@@ -131,13 +132,41 @@
     min-height: 32px;
     padding: 0;
     background: var(--surface);
-    background: color-mix(in srgb, var(--surface) 88%, var(--tint));
+    background: color-mix(in srgb, var(--card-fill) 93%, black);
     color: var(--muted);
     font-size: 1rem;
   }
   .card-actions button[aria-pressed="true"] { color: var(--accent); }
   .card-actions button[aria-pressed="true"] .pin-head { fill: currentColor; }
-  .card-actions button:hover, .card-actions button[aria-pressed="true"] { background: var(--active); }
+  .card-actions button:hover, .card-actions button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--card-fill) 88%, black);
+  }
+  .menu-feedback {
+    position: fixed;
+    z-index: 3;
+    inset-inline-end: 12px;
+    inset-block-end: 12px;
+    max-width: calc(100% - 24px);
+    margin: 0;
+    border-radius: 8px;
+    background: var(--heading);
+    color: var(--surface);
+    font-size: .875rem;
+    pointer-events: none;
+  }
+  .menu-feedback:not(:empty) { padding: 8px 12px; }
+  .restaurant-card.card-in-flight {
+    position: fixed;
+    z-index: 4;
+    margin: 0;
+    overflow: clip;
+    pointer-events: none;
+    transform-origin: top left;
+  }
+  .card-in-flight .card-header { position: static; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fold-menu .line-icon { transition: transform 180ms ease; }
+  }
   .fold-menu[aria-expanded="true"] .line-icon { transform: rotate(180deg); }
   ul { list-style: none; margin: 0; padding: 0; }
   .restaurant-card > ul, .card-menu > ul { border-top: 1px solid var(--border); padding: 5px 12px; }
@@ -335,6 +364,7 @@
       <summary>Hidden restaurants</summary>
       <ul></ul>
     </details>
+    <p class="menu-feedback" role="status"></p>
     <footer>Diet labels are estimated. Check allergens with the restaurant.
       Weather by <a href="https://open-meteo.com/">Open-Meteo</a>.</footer>
   </main>
@@ -373,6 +403,98 @@
   const hiddenPanel = document.querySelector(".hidden-restaurants");
   const hiddenList = hiddenPanel.querySelector("ul");
   const empty = document.querySelector("#empty-menus");
+
+  const feedback = document.querySelector(".menu-feedback");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const cardMoves = new WeakMap();
+  const cardFlights = new WeakMap();
+  const motion = { duration: 240, easing: "ease-out" };
+  let feedbackTimeout;
+
+  function announce(message) {
+    feedback.textContent = message;
+    clearTimeout(feedbackTimeout);
+    feedbackTimeout = setTimeout(() => { feedback.textContent = ""; }, 4500);
+  }
+
+  function cardPositions() {
+    const positions = new Map();
+    for (const card of grid.children) {
+      if (!reducedMotion.matches && !card.hidden) {
+        const { left, top } = card.getBoundingClientRect();
+        positions.set(card, { x: left + scrollX, y: top + scrollY });
+      }
+      cardMoves.get(card)?.cancel();
+    }
+    return positions;
+  }
+
+  function animateCards(positions, target) {
+    if (reducedMotion.matches || !grid.animate) return;
+    const visibleCards = [...grid.children].filter(card => !card.hidden);
+    const destinations = visibleCards.map(card => card.getBoundingClientRect());
+    visibleCards.forEach((card, index) => {
+      const previous = positions.get(card);
+      if (!previous && card !== target) return;
+      const { left, top } = destinations[index];
+      const x = previous ? previous.x - left - scrollX : 0;
+      const y = previous ? previous.y - top - scrollY : 8;
+      if (x || y) {
+        cardMoves.set(card, card.animate([
+          { transform: "translate(" + x + "px, " + y + "px)", opacity: previous ? 1 : .35 },
+          { transform: "none", opacity: 1 }
+        ], motion));
+      }
+    });
+    if (target && !target.hidden) {
+      target.animate([
+        { outline: "2px solid var(--accent)", outlineOffset: "2px" },
+        { outline: "2px solid transparent", outlineOffset: "4px" }
+      ], { duration: 700, easing: "ease-out" });
+    }
+  }
+
+  function snapshotCard(card) {
+    cardFlights.get(card)?.cancel();
+    if (reducedMotion.matches || !card.animate || card.hidden) return;
+    const bounds = card.getBoundingClientRect();
+    const copy = card.cloneNode(true);
+    copy.classList.add("card-in-flight");
+    copy.inert = true;
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("[id]").forEach(element => element.removeAttribute("id"));
+    Object.assign(copy.style, {
+      left: bounds.left + "px",
+      top: bounds.top + "px",
+      width: bounds.width + "px",
+      height: bounds.height + "px"
+    });
+    return { card, copy, bounds };
+  }
+
+  function flyCard({ card, copy, bounds }, destination, restoring = false) {
+    const centerX = destination.left + destination.width / 2;
+    const centerY = destination.top + destination.height / 2;
+    const squeezed = (progress, scaleX, scaleY) => {
+      const x = (centerX - (bounds.left + bounds.width / 2)) * progress + bounds.width * (1 - scaleX) / 2;
+      const y = (centerY - (bounds.top + bounds.height / 2)) * progress + bounds.height * (1 - scaleY) / 2;
+      return "translate(" + x + "px, " + y + "px) scale(" + scaleX + ", " + scaleY + ")";
+    };
+    document.body.append(copy);
+    const flight = copy.animate([
+      { transform: "none", opacity: 1 },
+      { transform: squeezed(.7, .45, .23), opacity: .9, offset: .62 },
+      { transform: squeezed(1, .06, .04), opacity: 0 }
+    ], {
+      duration: 450,
+      easing: "cubic-bezier(.35, 0, .2, 1)",
+      direction: restoring ? "reverse" : "normal"
+    });
+    cardFlights.set(card, flight);
+    flight.onfinish = () => copy.remove();
+    flight.oncancel = () => copy.remove();
+    return flight;
+  }
 
   function save() {
     try {
@@ -477,18 +599,23 @@
     header.append(heading, actions);
 
     const pin = button("Pin", () => {
+      const positions = cardPositions();
       if (pinned.has(id)) pinned.delete(id);
       else pinned.add(id);
       save();
       renderPreferences();
       if (card.hidden) chips.get(filter).focus();
       else pin.focus();
+      animateCards(positions, card);
+      if (card.hidden) announce(name + " is outside the current filter.");
     });
     pin.setAttribute("aria-label", "Pin " + name);
     const pinIcon = lineIcon(["M9 4h6v6l3 4H6l3-4z", "M12 14v6"]);
     pinIcon.firstElementChild.setAttribute("class", "pin-head");
     pin.replaceChildren(pinIcon);
     const hide = button("Hide", () => {
+      const positions = cardPositions();
+      const snapshot = snapshotCard(card);
       const visibleCards = [...grid.querySelectorAll(".restaurant-card:not([hidden])")];
       const position = visibleCards.indexOf(card);
       const nearbyCard = visibleCards[position + 1] || visibleCards[position - 1];
@@ -497,6 +624,21 @@
       renderPreferences();
       const focusTarget = nearbyCard?.querySelector(".fold-menu") || hiddenPanel.querySelector("summary");
       focusTarget.focus();
+      animateCards(positions);
+      announce(name + " moved to Hidden restaurants below the menus.");
+      if (snapshot) {
+        const summary = hiddenPanel.querySelector("summary");
+        const bounds = summary.getBoundingClientRect();
+        const visible = bounds.top >= 0 && bounds.bottom <= innerHeight;
+        const destination = visible ? bounds : feedback.getBoundingClientRect();
+        flyCard(snapshot, destination);
+        if (visible) {
+          summary.animate([
+            { backgroundColor: "var(--active)" },
+            { backgroundColor: "transparent" }
+          ], { duration: 550, delay: 370, easing: "ease-out" });
+        }
+      }
     });
     hide.setAttribute("aria-label", "Hide " + name);
     hide.title = "Hide " + name;
@@ -511,13 +653,14 @@
     if (list) menu.append(list);
     card.append(menu);
 
+    let foldAnimation;
     const fold = button("Collapse menu", () => {
       const wasSticky = header.getBoundingClientRect().top > card.getBoundingClientRect().top + 2;
       if (collapsed.has(id)) collapsed.delete(id);
       else collapsed.add(id);
       save();
-      updateFold();
-      if (wasSticky && menu.hidden) card.scrollIntoView({ block: "start" });
+      updateFold(true);
+      if (wasSticky && collapsed.has(id)) card.scrollIntoView({ block: "start" });
     });
     fold.className = "fold-menu";
     fold.setAttribute("aria-controls", menu.id);
@@ -527,12 +670,31 @@
       if (!event.target.closest("a, button")) fold.click();
     });
 
-    function updateFold() {
-      menu.hidden = collapsed.has(id);
-      fold.setAttribute("aria-expanded", !menu.hidden);
-      const label = (menu.hidden ? "Expand " : "Collapse ") + name + " menu";
+    function updateFold(animate = false) {
+      const isCollapsed = collapsed.has(id);
+      const startHeight = menu.getBoundingClientRect().height;
+      foldAnimation?.cancel();
+      if (isCollapsed && menu.contains(document.activeElement)) fold.focus();
+      menu.inert = isCollapsed;
+      menu.hidden = isCollapsed;
+      fold.setAttribute("aria-expanded", !isCollapsed);
+      const label = (isCollapsed ? "Expand " : "Collapse ") + name + " menu";
       fold.setAttribute("aria-label", label);
       fold.title = label;
+
+      if (!animate || reducedMotion.matches || !menu.animate) return;
+      const endHeight = menu.getBoundingClientRect().height;
+      if (startHeight === endHeight) return;
+      menu.hidden = false;
+      foldAnimation = menu.animate([
+        { height: startHeight + "px", overflow: "clip" },
+        { height: endHeight + "px", overflow: "clip" }
+      ], { ...motion, fill: "both" });
+      foldAnimation.onfinish = () => {
+        menu.hidden = isCollapsed;
+        foldAnimation.cancel();
+        foldAnimation = undefined;
+      };
     }
 
     updateFold();
@@ -592,12 +754,25 @@
       if (hidden.has(id)) {
         const item = document.createElement("li");
         const restore = button("Show", () => {
+          const source = restore.getBoundingClientRect();
+          const positions = cardPositions();
           hidden.delete(id);
           save();
           renderPreferences();
-          const focusTarget = hiddenList.querySelector("button") ||
-            (card.hidden ? chips.get(filter) : card.querySelector("h2 a"));
+          const focusTarget = card.hidden
+            ? hiddenList.querySelector("button") || chips.get(filter)
+            : card.querySelector("h2 a") || card.querySelector(".fold-menu");
           focusTarget.focus();
+          animateCards(positions);
+          if (card.hidden) {
+            announce(name + " was restored and is outside the current filter.");
+          } else {
+            const snapshot = snapshotCard(card);
+            if (snapshot) {
+              const flight = flyCard(snapshot, source, true);
+              card.animate([{ opacity: 0 }, { opacity: 0 }], flight.effect.getTiming().duration);
+            }
+          }
         });
         restore.setAttribute("aria-label", "Show " + name);
         item.append(restore, name);
