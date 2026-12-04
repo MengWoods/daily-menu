@@ -469,19 +469,9 @@
       const focusTarget = nearbyCard?.querySelector(".fold-menu") || hiddenPanel.querySelector("summary");
       focusTarget.focus();
       animateCards(positions);
-      announce(name + " moved to Hidden restaurants below the menus.");
       if (snapshot) {
-        const summary = hiddenPanel.querySelector("summary");
-        const bounds = summary.getBoundingClientRect();
-        const visible = bounds.top >= 0 && bounds.bottom <= innerHeight;
-        const destination = visible ? bounds : feedback.getBoundingClientRect();
-        flyCard(snapshot, destination);
-        if (visible) {
-          summary.animate([
-            { backgroundColor: "var(--active)" },
-            { backgroundColor: "transparent" }
-          ], { duration: 550, delay: 370, easing: "ease-out" });
-        }
+        const bounds = hiddenPanel.querySelector("summary").getBoundingClientRect();
+        if (bounds.top >= 0 && bounds.bottom <= innerHeight) flyCard(snapshot, bounds);
       }
     });
     hide.setAttribute("aria-label", "Hide " + name);
