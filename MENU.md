@@ -2,7 +2,7 @@
 
 **Perjantai 04.12.2026** (Friday)
 
-_Last updated: 2026-12-04 03:29 (Europe/Helsinki)_
+_Last updated: 2026-12-04 13:12 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
@@ -117,9 +117,8 @@ _Last updated: 2026-12-04 03:29 (Europe/Helsinki)_
     - Päivän pizza () 🍕
     - Päivän jälkiruoka () 🍰
 - Punnittava Fresh buffet 18,90 €/kg — 18,90 €/kg
-    - Broileria () 🐔
-    - Broileria () 🐔
-    - Nyhtökaura ()
+    - <Katkarapu () 🍤
+    - Tonnikala () 🐟
     - Juusto () 🧀
 
 ## 11. 🏢 [Tastory Q4A](https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/tastory/kaupungit/espoo/q4a/)
