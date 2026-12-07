@@ -2,7 +2,7 @@
 
 **Maanantai 07.12.2026** (Monday)
 
-_Last updated: 2026-12-07 05:44 (Europe/Helsinki)_
+_Last updated: 2026-12-07 10:58 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
@@ -53,7 +53,7 @@ _Last updated: 2026-12-07 05:44 (Europe/Helsinki)_
     - Piparkakkujäätelöä ja viikunahilloketta — 8,00 € 🍦 🍰
     - Tyrnijäädykettä, karpaloa, karamellikastiketta ja caramelia-suklaata — 11,00 € 🍫
 - Menu
-    - Menu — 49,00 €
+    - Menu — 56,00 €
 
 ## 6. ☕ [Restaurant & Café SooS](https://juvenes.fi/en/restaurant-cafe-soos/)
 
