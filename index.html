@@ -142,20 +142,6 @@
   .card-actions button:hover, .card-actions button[aria-pressed="true"] {
     background: color-mix(in srgb, var(--card-fill) 88%, black);
   }
-  .menu-feedback {
-    position: fixed;
-    z-index: 3;
-    inset-inline-end: 12px;
-    inset-block-end: 12px;
-    max-width: calc(100% - 24px);
-    margin: 0;
-    border-radius: 8px;
-    background: var(--heading);
-    color: var(--surface);
-    font-size: .875rem;
-    pointer-events: none;
-  }
-  .menu-feedback:not(:empty) { padding: 8px 12px; }
   .restaurant-card.card-in-flight {
     position: fixed;
     z-index: 4;
@@ -173,6 +159,7 @@
   .restaurant-card > ul, .card-menu > ul { border-top: 1px solid var(--border); padding: 5px 12px; }
   li[data-course] { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; font-size: .90625rem; }
   li[data-course] + li[data-course] { border-top: 1px solid var(--border); }
+  .diet-match .dish { color: light-dark(black, white); }
   .dish { flex: 1; min-width: 0; color: var(--dish-text); }
   .tags { flex: 0 0 auto; max-width: 30%; font-size: .875rem; text-align: end; }
   .category-item + .category-item { border-top: 1px solid var(--border); }
@@ -201,7 +188,7 @@
       <p class="menu-date">Leppävaara, Espoo · <time datetime="2026-12-07">Monday, 07.12.2026</time></p>
       <p id="weather" aria-live="polite" hidden></p>
     </header>
-    <div class="diet-bar" role="group" aria-label="Filter menus" hidden></div>
+    <div class="diet-bar" role="group" aria-label="Highlight menu dishes" hidden></div>
     <p id="empty-menus" role="status" hidden></p>
 
 
@@ -358,7 +345,6 @@
       <summary>Hidden restaurants</summary>
       <ul></ul>
     </details>
-    <p class="menu-feedback" role="status"></p>
     <footer>Diet labels are estimated. Check allergens with the restaurant.
       Weather by <a href="https://open-meteo.com/">Open-Meteo</a>.</footer>
   </main>
@@ -398,18 +384,10 @@
   const hiddenList = hiddenPanel.querySelector("ul");
   const empty = document.querySelector("#empty-menus");
 
-  const feedback = document.querySelector(".menu-feedback");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const cardMoves = new WeakMap();
   const cardFlights = new WeakMap();
   const motion = { duration: 240, easing: "ease-out" };
-  let feedbackTimeout;
-
-  function announce(message) {
-    feedback.textContent = message;
-    clearTimeout(feedbackTimeout);
-    feedbackTimeout = setTimeout(() => { feedback.textContent = ""; }, 4500);
-  }
 
   function cardPositions() {
     const positions = new Map();
@@ -598,10 +576,8 @@
       else pinned.add(id);
       save();
       renderPreferences();
-      if (card.hidden) chips.get(filter).focus();
-      else pin.focus();
+      pin.focus();
       animateCards(positions, card);
-      if (card.hidden) announce(name + " is outside the current filter.");
     });
     pin.setAttribute("aria-label", "Pin " + name);
     const pinIcon = lineIcon(["M9 4h6v6l3 4H6l3-4z", "M12 14v6"]);
@@ -683,27 +659,20 @@
 
     updateFold();
     const dishes = [...card.querySelectorAll("li[data-tags]")];
-    const groups = [...card.querySelectorAll(".category-item")];
-    return { card, name, id, pin, note, dishes, groups };
+    return { card, name, id, pin, note, dishes };
   });
 
   function renderMenus() {
     for (const [id, chip] of chips) chip.setAttribute("aria-pressed", id === filter);
-    for (const { card, id, note, dishes, groups } of restaurants) {
-      const buffet = card.dataset.buffet === "true";
-      const all = filter === "all";
-      const matches = dish => dish.dataset.tags.split(" ").includes(filter);
-      const hasMatch = dishes.some(matches);
-      const showFull = all || buffet || (pinned.has(id) && !hasMatch);
+    for (const { card, id, note, dishes } of restaurants) {
+      let hasMatch = false;
       for (const dish of dishes) {
-        dish.hidden = !showFull && !dish.closest("[data-buffet]") && !matches(dish);
+        const matches = filter !== "all" && dish.dataset.tags.split(" ").includes(filter);
+        dish.classList.toggle("diet-match", matches);
+        hasMatch ||= matches;
       }
-      for (const group of groups) {
-        group.hidden = !showFull && !group.querySelector("li[data-tags]:not([hidden])");
-      }
-      const hasBuffetGroup = groups.some(group => group.dataset.buffet === "true" && !group.hidden);
-      card.hidden = hidden.has(id) || !(all || buffet || pinned.has(id) || hasMatch || hasBuffetGroup);
-      note.hidden = all || hasMatch || !dishes.length;
+      card.hidden = hidden.has(id);
+      note.hidden = filter === "all" || hasMatch || !dishes.length;
       note.textContent = "No tagged match for " + filters.get(filter).toLowerCase() + ".";
     }
     // Alternate warm, blue, green and purple hues in the visible order.
@@ -743,19 +712,13 @@
           hidden.delete(id);
           save();
           renderPreferences();
-          const focusTarget = card.hidden
-            ? hiddenList.querySelector("button") || chips.get(filter)
-            : card.querySelector("h2 a") || card.querySelector(".fold-menu");
+          const focusTarget = card.querySelector("h2 a") || card.querySelector(".fold-menu");
           focusTarget.focus();
           animateCards(positions);
-          if (card.hidden) {
-            announce(name + " was restored and is outside the current filter.");
-          } else {
-            const snapshot = snapshotCard(card);
-            if (snapshot) {
-              const flight = flyCard(snapshot, source, true);
-              card.animate([{ opacity: 0 }, { opacity: 0 }], flight.effect.getTiming().duration);
-            }
+          const snapshot = snapshotCard(card);
+          if (snapshot) {
+            const flight = flyCard(snapshot, source, true);
+            card.animate([{ opacity: 0 }, { opacity: 0 }], flight.effect.getTiming().duration);
           }
         });
         restore.setAttribute("aria-label", "Show " + name);

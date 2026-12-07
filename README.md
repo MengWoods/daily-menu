@@ -12,9 +12,9 @@ get a live URL), or read the plain-text [`MENU.md`](MENU.md).
 - [`scripts/fetch_menus.py`](scripts/fetch_menus.py) fetches each restaurant's lunch menu for
   today, tags noticeable ingredients (chicken 🐔, fish 🐟, soup 🍲, rice 🍚, vegetables 🥦, etc.)
   with an emoji, and writes [`MENU.md`](MENU.md) and [`index.html`](index.html).
-- **Diet filters** show matching individual dishes and keep buffet menus in full. Links like
-  `index.html#vegan` open with a filter pre-selected. The filters estimate matches from diet codes
-  and ingredient keywords. Set `buffet: true` in the restaurant configuration for full-menu buffets.
+- **Diet options** highlight matching dishes and keep the full menu visible. Links like
+  `index.html#vegan` open with an option pre-selected. Matches are estimated from diet codes
+  and ingredient keywords.
 - **Pin** keeps a restaurant at the top. **Hide** removes it from the list until you choose
   **Show** under **Hidden restaurants** at the bottom. The chevron folds or unfolds each menu.
   These settings persist in the current browser across menu updates.
