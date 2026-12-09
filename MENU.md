@@ -2,7 +2,7 @@
 
 **Keskiviikko 09.12.2026** (Wednesday)
 
-_Last updated: 2026-12-09 09:02 (Europe/Helsinki)_
+_Last updated: 2026-12-09 14:00 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
