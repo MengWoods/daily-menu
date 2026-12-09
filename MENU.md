@@ -1,45 +1,51 @@
 # 🍱 Daily Lunch Menu — Leppävaara, Espoo
 
-**Tiistai 08.12.2026** (Tuesday)
+**Keskiviikko 09.12.2026** (Wednesday)
 
-_Last updated: 2026-12-08 13:17 (Europe/Helsinki)_
+_Last updated: 2026-12-09 09:02 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
-- Kermaista lohipastaa (L)   Portobello ravioleita mausteisessa tomaattikastikkeessa (VE,G) — 14,00 € 🐟 🍝
+- Kievin kanaa (L), yrtti-parmesaaniperunoita (L, G) ja chipotlemajoneesia (M, G)   Feta-kasvispihvejä (L, G) — 14,00 € 🐔 🥬
 
 ## 2. 🏭 [Ravintola Factory Leppävaara](https://ravintolafactory.com/lounasravintolat/ravintolat/espoo-leppavaara/)
 
-- ⚠️ Menu unavailable right now — see the [website](https://ravintolafactory.com/lounasravintolat/ravintolat/espoo-leppavaara/) directly. (today's day heading not found)
+- Piparjuurella höystetty lohikeitto (L+G) 🐟 🍲
+- Grillattua kanan sisäfilettä kermaisessa dijon-kastikkeessa (L+G) basmatiriisi (VE+G) 🐔 🍚 🔥
+- Paahdettua kebabia chili-tomaattikastikkeessa (M+G+VS) basmatiriisi (VE+G) turkkilaista jogurttia (L+G) 🍚
+- Itse paistetut pinaattiletut (L) puolukkahillo (VE+G) 🥞
+- Satay-paahdettuja uunijuureksia ja Härkistä (VE+G+VS+sis. maapähkinää) 🫘 🌰
+- Factoryn jäätelöbaari (L+G) 🍦
 
 ## 3. 🇳🇵 [Kathmandu Palace](https://kathmandupalace.fi/en/lunch/?lang=en)
 
-- 1.TOFU CHANA MASALA (L,G) 🌶️ 12,50€ — Tofu and chickpeas in spicy masala sauce 🫘
-- 2.PALAK PNEER (G) 13,00€ — Spinach, paneer & onion in creamy curry sauce
-- 3.MANGO CHICKEN (L,G) 13,50€ — Chicken breast & mango in tomato butter cream sauce 🐔 🥭
-- 4.LAMB KOFTA CHILLI (L) 🌶️🌶️🌶️ 13,50€ — Lamb meatballs with leek, tomato-onion-soy chilli sauce 🐑 🧆 🍅
-- 5.SHRIMPS KORMA (L,G) 13,50€ — Shrimps with tomato in curry sauce and coconut with cashew nuts 🍤 🌰
+- 1.TOFU MASALA (G,L) 🌶️ 12,50€ — Tofu, tomato and ginger in curry masala sauce. 🍅
+- 2.MALAI KOFTA (L) 13,00€ — Soft vegetable balls with cashew nuts, paneer & honey in creamy tomato sauce 🥬 🌰
+- 3.CHICKEN CHILLI (L,G) 🌶️🌶️🌶️ 13,50€ — Chicken breast, onion and capsicum in spicy tomato, garlic, chili and soya sauce 🐔 🍅
+- 4.LAMB BUTTER MASALA (L,G) 🌶️ 13,50€ — Stewed lamb with tomato in butter & masala sauce. 🐑 🍅
+- 5.FISH KORMA (L,G) 13,50€ — Fried pangasius fillets and cashew nuts in creamy coconut tomato curry sauce 🐟 🌰
 - 6.MIXED LUNCH 14,50€ — You can choose any two above dishes to make a single dish.
-- 7.TODAY’S SPECIAL – KATHMANDU HOT MIX (G) 🌶️🌶️ 15,50€ — Tandoori grilled lamb tenderloin, chicken, king prawns, cottage cheese and capsicum cashew nuts with yogurt-garlic peper sauce. 🐔 🍤 🐑 🧀 🔥 🌰
+- 7.TODAY’S SPECIAL – KATHMANDU SPECIAL KARAI (G) 15,50€ — Tandoori chicken fillet, cottage cheese, cheese, coconut, honey & cashew in cream & tomato sauce 🐔 🧀 🌰
 
 ## 4. 🏇 [Ravintola Vermo (Ravilla)](https://vermo.fi/fi-fi/ravintolat/lounas/174/)
 
-- Täyteläistä savuporojuustokeittoa (L, G) 🍲 🧀
-- Rapeaa paneroitua kalaa (L) ja perinteistä tilli-kermaviilikastiketta (L, G) 🐟
-- Mureaa rosmariinihärkää punaviinikastikkeessa (M, G) 🥩
-- Keitettyä perunaa (VE, G) 🥔
-- Tuorejuusto-pinaattipihvejä ja kasvispaistosta (L, G) 🥬 🧀
-- Riisifruttia (L, G) 🍚
+- Paahdettua valkosipulikeittoa (L, G) 🍲
+- Klassista pasta carbonaraa (L) 🍝
+- Mantelikalaa (L) 🐟
+- Kermaista kukkakaali-perunagratiinia (L, G) 🥔
+- Paneroituja kasvispihvejä (L) ja kurkkumajoneesia (M, G) 🥬
+- Täytettyjä tuulihattuja (VL) 🍖
 
 ## 5. 🍽️ [Ravintola Base](https://ravintolabase.fi/lounas/)
 
 - Lautasannos
-    - Halloumi-kiivisalaatti (L, G) — 14,00 € 🥗
-    - Cafona; Pepperoni-gorgonzolapasta (L, G\*) — 14,00 € 🍝
+    - COBB-salaatti (L, G) — 14,00 € 🥗
+    - Punajuuririsottoa ja paistettua halloumia (L, G) — 14,00 €
 - Keittolounas
-    - Kermaista lohikeittoa (L, G) — 12,00 € 🐟 🍲
+    - Kasvissosekeittoa ja tuore rakuuna -jogurttia (L, G, K) — 12,00 € 🍲 🥬
 - Buffetlounas
-    - Butter chicken ja pilahviriisiä (L, G) — 14,00 € 🐔 🍚
+    - Rosepippuriporsaanlihapataa ja perunamuhennosta (L, G) — 14,00 € 🥔 🐖 🍖
+    - Paneroitua puna-ahventa, feta-pinaattikastiketta ja perunamuhennosta (L) — 14,00 € 🥔
 - A la carte - alkuruoka
     - Katkarapu Skagen — 13,00 € 🍤
     - Härkäcarpaccio, piparjuurimajoneesia, friteerattuja kapriksia, pikkelöityä sinapinsiementä, rucolaa, parmesaania — 14,00 € 🥩
@@ -60,14 +66,16 @@ _Last updated: 2026-12-08 13:17 (Europe/Helsinki)_
 
 - Lounas
     - Aamiainen: Riisipuuroa G, L, Mu 🍚
-    - Cozy: Perinteinen joululounas joulukinkulla 🐖
-    - Roots: Tofukinkku, Kaura-pippurikastikeessa M,G,Veg 🐖
-    - Sides: Herne G, M, Mu, VEG, Lehtikaali G, VEG, Bataatti G, VEG, Vihreäpapu G, M, Mu, VEG 🍠 🫘
-    - Jälkiruoka: Kinuski-pannacottaa ja piparicrumblea L, Mu 🍰
+    - Cozy: Butter fish G, L, SIS.LUOMUA, Jasmiiniriisiä G, M, Mu, VEG, \*, Naanleipä L, Mu 🐟 🍚 🍞
+    - Cozy: Jauheliha-perunasoselaatikkoa G, L, Mu, \*, SIS.LUOMUA 🥔 🥩 🍖
+    - Roots: Vegaaninen stifado vegekuutiosta G, M, Mu, VEG, \*, SIS.LUOMUA, Jasmiiniriisiä G, M, Mu, VEG, \* 🍚
+    - Sides: Paahdettuja kurpitsalohkoja G, M, Mu, VEG
+    - Jälkiruoka: Omenakiisseliä G, M, Mu, VEG, Kardemummakermavaahtoa G, L, Mu 🍰
 - My Plate
-    - Closed: Joululounas, grilli suljettu tänään 🔥
+    - Easy Plate: Lohi-ruisburgeri M, Tikkuperunoita G, M, Mu, VEG 🐟 🍔
+    - Favourite Plate: Punajuuririsottoa ja grillattua kanaa G, L, Mu 🐔 🔥
 - Salad and soup
-    - Keittolounas: Tomaatti-vuohenjuustokeittoa G, Mu, SIS.LUOMUA 🍲 🧀 🍅
+    - Keittolounas: Bataatti-linssisosekeittoa G, M, Mu, VEG, SIS.LUOMUA 🍲 🍠
     - My Salad: Runsas salaattipöytä 🥗
 
 ## 7. 🥗 [Dylan Lepuski](https://www.dylan.fi/lepuski)
@@ -75,27 +83,30 @@ _Last updated: 2026-12-08 13:17 (Europe/Helsinki)_
 - Keitto ja salaatti
     - Dylanin legendaarinen runsas salaattipöytä, päivän keitto ja Lepuskin hapanjuurifocaccia — 12,50 € 🍲 🥗
 - Keitto
-    - Samettisen pehmeää kukkakaalikeittoa (G, V) — 10,50 € 🍲
+    - Basilikalla maustettua tuoretomaattisosekeittoa (G, V) — 10,50 € 🍲 🍅
 - Kasvisruoka
-    - Paistettua härkistä ja kasviksia paprika-tomaattikastikkeessa (G, V) — 14,00 € 🥬 🫘
+    - Tofua, paprikaa ja parsakaalia hapanimeläkastikkeessa (G, V) — 14,00 €
 - Kotiruoka
-    - Broileria ja paistettuja kasviksia lime-kookoskastikkeessa (M, G) — 14,00 € 🐔 🥬 🍋
-    - Possua ja nautaa tummassa rosmariinikastikkeessa (M, G) — 14,00 € 🐖 🥩
+    - Paahdettua kanaa bearnaisekastikkeessa (L, G) — 14,00 € 🐔
+    - 🤩🤩ASIAKASTOIVE🤩🤩: Tempurapaneroitua turskaa (M) — 14,00 €
 - Lisuke
-    - Jasmiiniriisiä (G, V) 🍚
+    - Raikasta tartarkastiketta (L, G, KM)
+    - Juures-perunamuusia (L, G) 🥔
+    - Höyrytettyä kasvisriisiä (G, V) 🍚 🥬
 - Jälkiruoka
-    - Vaniljapannacottaa ja mansikkakastiketta (L, G)
+    - Pappilan hätävara - kermavaahtoa, keksimurua, marenkia ja mansikkakastiketta (L, KM) 🍪
     - Vastajauhettu kahvi
 
 ## 8. 🏰 [Ravintola Fortezza](https://ravintolapalvelut.iss.fi/fortezza/)
 
 - Keitto & Verde — 11,90 €
-    - Linssi-tomaattikeittoa (M, G, Veg) 🍲 🍅
+    - Kasvisborssi M,G  ja smetanaa L, G 🥬
     - Runsas ja raikas Fortezzan salaattipöytä 🥗
-- Fortezza pastabaari
-    - Bolognese (L, G), Curry-kana (M, G), Kasvistortellinit punajuurikastikkeessa (L) 🐔 🥬
+- Lämmin pöytä — 13,90 €
+    - Riistapyöryköitä kermaisessa pekonikastikkeessa (L), perunamuusia (L, G) 🥔 🥓
+    - Kasviskaalikääryleitä (L, G), puolukkahilloa (M, G, Veg) 🥬
 - Jälkiruoka
-    - Mokkapannacotta ja vadelmakastike (L, G)
+    - Persikka-kinuskirahka (L,G)
 - Erityisruokavaliot
     - Erityisruokavaliot ja allergiat huomioidaan keittiössä. Mikäli listalla ei ole suoraan sinulle sopivaa ruokaa, kysy rohkeasti.
 
@@ -105,24 +116,17 @@ _Last updated: 2026-12-08 13:17 (Europe/Helsinki)_
 
 ## 10. 🎻 [Food & Co Quartetto Plus](https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/espoo/quartetto-plus/)
 
-- Lounas buffet — 13,70 €
-    - Vöner pyttipannua (\*, A, ILM, L, M, Veg)
-    - Jauhelihachiliä (\*, G, L, M, VS), vehnätortillat (A, L, M, Veg), avokadokermaviiliä (A, G, L, VS) ja pico De Gallo -salsaa (\*, G, ILM, L, M, Veg, VS) 🥩 🍖 🥑
-    - Päivän pizza () 🍕
-    - Päivän jälkiruoka () 🍰
-- Punnittava Fresh buffet 18,90 €/kg — 18,90 €/kg
-    - Broileria () 🐔
-    - Lohta () 🐟
-    - Marinoitua tofua ()
+- Lounas buffet — 18,00 €
+    - JOULULOUNAS ()
 
 ## 11. 🏢 [Tastory Q4A](https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/tastory/kaupungit/espoo/q4a/)
 
-- Mausteista linssisosekeittoa (\*, A, G, ILM, L, M, Veg, VS) 🍲
-- Makean hapanta tofu-kasviswokkia - Tofua Kung Pao (\*, A, G, ILM, L, M, Veg, VS) ja basmatiriisiä (G, L, M, Veg) 🍚 🥬
-- Pestobroileria (A, G, L, VS), maccheronipastaa (A, L, M, Veg) ja pastajuustoa (A, G, L) 🐔 🍝 🧀
-- Mureaa possua cajunkastikkeessa (A, G, L, VS), paahdettuja lohkoperunoita (\*, G, ILM, L, M, Veg) ja chili-kermaviilikastiketta (A, G, L) 🐖
+- Kasvisborssikeittoa (\*, A, ILM, L, M, Veg, VS) 🍲 🥬
+- Meidän keittiön pinaattiohukaisia (\*, A, ILM, L) ja raejuusto skagenia (A, G, L) 🧀
+- Paistettua muikkua (A, L), hyrskypottua (A, G, L) ja ruohosipuli-tillijogurttia (A, G, ILM, L)
+- Makean tulista broileria - Korean Chicken (A, L, M, VS) 🐔
 - Satokauden kasviksia (G, L, M, Veg) 🥬
-- Kerroskiisseliä (A, G, L)
+- Mustaherukkavispipuuroa (A, L, M, Veg)
 
 ## 12. 🏔️ [Nepal Palace](https://nepalpalace.fi/en/lunch/)
 
