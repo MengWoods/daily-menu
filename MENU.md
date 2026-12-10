@@ -2,7 +2,7 @@
 
 **Torstai 10.12.2026** (Thursday)
 
-_Last updated: 2026-12-10 12:42 (Europe/Helsinki)_
+_Last updated: 2026-12-10 16:51 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
@@ -65,15 +65,15 @@ _Last updated: 2026-12-10 12:42 (Europe/Helsinki)_
 
 ## 6. ☕ [Restaurant & Café SooS](https://juvenes.fi/en/restaurant-cafe-soos/)
 
-- My Plate
-    - Easy Plate: Lohi-ruisburgeri M, Tikkuperunoita G, M, Mu, VEG 🐟 🍔
-    - Favourite Plate: Punajuuririsottoa ja grillattua kanaa G, L, Mu 🐔 🔥
 - Lounas
     - Aamiainen: Luomu kaurapuuroa M, Mu, VEG, \*, SIS.LUOMUA
     - Cozy: Broilerinfileetä ja hedelmäsalsaa G, M, Mu, \*, Sitruunainen Avokado-kermaviilikastiketta G, L, Mu, Paahdettuja lohkoperunoita G, M, Mu, VEG 🐔 🥑 🍋
     - Roots: Härkismakaronilaatikkoa L, Mu, VEG, \*, SIS.LUOMUA 🫘
     - Sides: Paahdettuja tuorekasviksia ja auringonkukansiemeniä G, M, Mu, VEG 🥬
     - Jälkiruoka: Pannukakkua, Mustaherukka-vadelmahillo G, M, Mu, VEG, Vaniljakastiketta G, L, Mu 🥞 🍰
+- My Plate
+    - Easy Plate: Lohi-ruisburgeri M, Tikkuperunoita G, M, Mu, VEG 🐟 🍔
+    - Favourite Plate: Punajuuririsottoa ja grillattua kanaa G, L, Mu 🐔 🔥
 - Salad and soup
     - Keittolounas: Kuohkeaa kukkakaalikeittoa G, L, Mu, SIS.LUOMUA 🍲
     - My Salad: Runsas salaattipöytä 🥗
