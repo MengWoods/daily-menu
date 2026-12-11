@@ -2,39 +2,23 @@
 
 **Perjantai 11.12.2026** (Friday)
 
-_Last updated: 2026-12-11 13:44 (Europe/Helsinki)_
+_Last updated: 2026-12-11 17:50 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
-- TGIBF! Burger buffet (L) (Saatavilla myös gluteeniton sekä kasvisvaihtoehto) — 14,00 € 🥬 🍔
+- ⚠️ Menu unavailable right now — see the [website](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola) directly. (today's menu block not found)
 
 ## 2. 🏭 [Ravintola Factory Leppävaara](https://ravintolafactory.com/lounasravintolat/ravintolat/espoo-leppavaara/)
 
-- Koskenlaskijan savuporokeitto (L+G) 🍲
-- Naudan lehtipihvit (M+G) valkosipuliperunat (L+G+VS) yrttimaustevoi (L+G+VS) 🥔 🥩
-- Marry Me -kanaa aurinkokuivattu tomaatti-parmesaanikastikkeessa (L+G+VS) riisi (VE+G) 🐔 🍚 🍅
-- Munakoiso-täytteisiä tortellineja ja grillattuja kasviksia pinaatti-valkosipulikastikkeessa (VE+VS) 🥬 🔥
-- Mango-vaniljapannacotta (L+G) 🥭
+- ⚠️ Menu unavailable right now — see the [website](https://ravintolafactory.com/lounasravintolat/ravintolat/espoo-leppavaara/) directly. (today's day heading not found)
 
 ## 3. 🇳🇵 [Kathmandu Palace](https://kathmandupalace.fi/en/lunch/?lang=en)
 
-- 1.TOFU CHILLI (L,G) 🌶️🌶️🌶️ 12,50€ — Tofu and capsicum, onion, tomato in cumin soy-chilli sauce. 🍅
-- 2.SAHI PANEER (G) 13,00€ — Paneer and honey in creamy tomato sauce
-- 3.CHICKEN KORMA  (L,G) 13,50€ — Chicken fillet and cashew nuts in creamy coconut tomato curry sauce 🐔 🌰
-- 4.LAMB CURRY (L,G) 🌶️ 13,50€ — Lamb in curry sauce flavoured with cumins and coriander 🐑
-- 5. SHRIMPS BUTTER MASALA (L) 🌶️ 13,50€ — Shrimps in tomato cream- masala sauce. 🍤 🍅
-- 6.MIXED LUNCH 14,50€ — You can choose any two above dishes to make a single dish.
-- 7.TODAY’S SPECIAL-CHICKEN TIKKA MASALA (G) 🌶️🌶️ 15,50€ — Yoghurt marinated & tandoori grilled chicken breast pieces in onion & tomato masala sauce 🐔 🔥
+- ⚠️ Menu unavailable right now — see the [website](https://kathmandupalace.fi/en/lunch/?lang=en) directly. (HTTPSConnectionPool(host='kathmandupalace.fi', port=443): Max retries exceeded with url: /en/lunch/?lang=en (Caused by NewConnectionError("HTTPSConnection(host='kathmandupalace.fi', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable")))
 
 ## 4. 🏇 [Ravintola Vermo (Ravilla)](https://vermo.fi/fi-fi/ravintolat/lounas/174/)
 
-- Kermaista lohikeittoa (L, G) 🐟 🍲
-- Suussa sulavia porsaan ribsejä BBQ-kastikkeessa (M, G) 🐖
-- Rapeita Cajun-ranskalaisia (VE, G)
-- Butter chickeniä (L, G) ja kurkkuraitaa (L, G) 🐔
-- Keitettyä basmatiriisiä (VE, G) 🍚
-- Kermaista kookos-tofukormaa (VE, G)
-- Maitosuklaapannacottaa ja tuoreita vadelmia (L) 🍫
+- ⚠️ Menu unavailable right now — see the [website](https://vermo.fi/fi-fi/ravintolat/lounas/174/) directly. (403 Client Error: Forbidden for url: https://vermo.fi/fi-fi/ravintolat/lounas/174/)
 
 ## 5. 🍽️ [Ravintola Base](https://ravintolabase.fi/lounas/)
 
