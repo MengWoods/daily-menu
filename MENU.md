@@ -2,7 +2,7 @@
 
 **Perjantai 11.12.2026** (Friday)
 
-_Last updated: 2026-12-11 11:22 (Europe/Helsinki)_
+_Last updated: 2026-12-11 13:44 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
