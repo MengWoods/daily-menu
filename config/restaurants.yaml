@@ -108,3 +108,4 @@ restaurants:
     emoji: "🏔️"
     url: "https://nepalpalace.fi/en/lunch/"
     parser: "kathmandu"
+    user_agent: "Mozilla/5.0"

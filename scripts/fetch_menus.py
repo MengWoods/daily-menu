@@ -239,8 +239,8 @@ def now_helsinki() -> datetime:
     return datetime.now(TZ)
 
 
-def fetch(url: str) -> str:
-    resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+def fetch(url: str, *, headers=None) -> str:
+    resp = requests.get(url, headers=headers or HEADERS, timeout=TIMEOUT)
     resp.raise_for_status()
     resp.encoding = resp.apparent_encoding or "utf-8"
     return resp.text
@@ -310,7 +310,10 @@ def parse_ravintola_factory(cfg: dict, today: datetime) -> list[str]:
 
 
 def parse_kathmandu(cfg: dict, today: datetime) -> list[str]:
-    html = fetch(cfg["url"])
+    if cfg.get("user_agent"):
+        html = fetch(cfg["url"], headers={"User-Agent": cfg["user_agent"]})
+    else:
+        html = fetch(cfg["url"])
     soup = BeautifulSoup(html, "html.parser")
     en_day = EN_WEEKDAYS[today.weekday()]
     title = None
@@ -341,7 +344,7 @@ def parse_kathmandu(cfg: dict, today: datetime) -> list[str]:
 
 
 def parse_vermo(cfg: dict, today: datetime) -> list[str]:
-    html = fetch(cfg["url"])
+    html = fetch(f"{cfg['url']}?date={today.date()}")
     soup = BeautifulSoup(html, "html.parser")
     fi_day = FI_WEEKDAYS[today.weekday()]
     date_str = f"{today.day}.{today.month}."
@@ -456,7 +459,7 @@ def parse_compass(cfg: dict, today: datetime) -> list[tuple[str | None, list[str
     """Compass Group (Food & Co, Tastory, ...) JSON menu feed, keyed by cost number.
     Returns dishes grouped by SetMenu name (e.g. Lounas buffet) with its price."""
     lang = cfg.get("compass_language", "fi")
-    api_url = f"https://www.compass-group.fi/menuapi/feed/json?costNumber={cfg['compass_cost_number']}&language={lang}"
+    api_url = f"https://www.compass-group.fi/menuapi/feed/json?costNumber={cfg['compass_cost_number']}&language={lang}&date={today.date()}"
     data = fetch_json(api_url)
     date_str = today.strftime("%Y-%m-%d")
     day = next((d for d in data.get("MenusForDays", []) if (d.get("Date") or "").startswith(date_str)), None)
@@ -483,7 +486,7 @@ def parse_iss(cfg: dict, today: datetime) -> list[tuple[str | None, list[str]]]:
     date (data-date=YYYY-MM-DD), with category headings + prices followed by dish
     rows. A category with an empty heading continues the previous one.
     Breakfast categories (Aamiainen) are skipped."""
-    html = fetch(cfg["url"])
+    html = fetch(f"{cfg['url']}?date={today.date()}")
     soup = BeautifulSoup(html, "html.parser")
     day = soup.select_one(f'div.day_menu_container[data-date="{today.strftime("%Y-%m-%d")}"]')
     if day is None:
@@ -491,6 +494,7 @@ def parse_iss(cfg: dict, today: datetime) -> list[tuple[str | None, list[str]]]:
     groups: list[tuple[str, list[str]]] = []
     index: dict[str, int] = {}
     category = "Lounas"
+    heading_dishes = []
     for node in day.find_all("div", recursive=False):
         classes = node.get("class", [])
         if "name_price_container" in classes:
@@ -501,6 +505,11 @@ def parse_iss(cfg: dict, today: datetime) -> list[tuple[str | None, list[str]]]:
                 price = price_el.get_text("", strip=True).replace("\xa0", " ") if price_el else ""
                 price = re.sub(r"(\d)€", r"\1 €", price)
                 category = f"{title} — {price}" if price else title
+                # Some days use dish headings with dietary codes and empty rows.
+                if not price and not title.lower().startswith("aamiainen") and re.search(
+                    r"\((?:G|L|VL|M|VE|V)(?:[, +/][^)]*)?\)$", title, re.I
+                ):
+                    heading_dishes.append(title)
         elif "menu_item_container" in classes:
             if category.lower().startswith("aamiainen"):
                 continue
@@ -508,6 +517,8 @@ def parse_iss(cfg: dict, today: datetime) -> list[tuple[str | None, list[str]]]:
             line = name_el.get_text(" ", strip=True) if name_el else ""
             if line:
                 _add_group(groups, index, category, line)
+    if not groups and heading_dishes:
+        return [("Lounas", heading_dishes)]
     if not groups:
         raise ValueError("no dishes parsed")
     return groups
@@ -516,7 +527,7 @@ def parse_iss(cfg: dict, today: datetime) -> list[tuple[str | None, list[str]]]:
 def parse_mezza(cfg: dict, today: datetime) -> list[tuple[str | None, list[str]]]:
     """mezza.fi/lounas: one article.mlm-front-day per day, with a date span
     (e.g. "11.11.") and sections (soup, mains, sides, ...) each with an h4."""
-    html = fetch(cfg["url"])
+    html = fetch(f"{cfg['url']}?date={today.date()}")
     soup = BeautifulSoup(html, "html.parser")
     date_str = f"{today.day}.{today.month}."
     day = None

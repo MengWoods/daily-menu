@@ -2,7 +2,7 @@
 
 **Maanantai 14.12.2026** (Monday)
 
-_Last updated: 2026-12-14 06:05 (Europe/Helsinki)_
+_Last updated: 2026-12-14 10:28 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
@@ -23,7 +23,12 @@ _Last updated: 2026-12-14 06:05 (Europe/Helsinki)_
 
 ## 4. 🏇 [Ravintola Vermo (Ravilla)](https://vermo.fi/fi-fi/ravintolat/lounas/174/)
 
-- ⚠️ Menu unavailable right now — see the [website](https://vermo.fi/fi-fi/ravintolat/lounas/174/) directly. (today's day heading not found)
+- Harissa-bataattikeittoa (L, G) 🍲 🍠
+- Kala Wallenbergiä sienikastikkeessa (L) 🐟 🍄‍🟫
+- Porsaanleikkeitä (M) ja sitruuna aiolia (M, G) 🐖 🍋
+- Tuorejuusto-pinaattipihvejä (L, G) 🧀
+- Paistettuja perunoita (M, G)
+- Mansikkarahkaa (L, G)
 
 ## 5. 🍽️ [Ravintola Base](https://ravintolabase.fi/lounas/)
 
@@ -53,9 +58,6 @@ _Last updated: 2026-12-14 06:05 (Europe/Helsinki)_
 
 ## 6. ☕ [Restaurant & Café SooS](https://juvenes.fi/en/restaurant-cafe-soos/)
 
-- My Plate
-    - Easy Plate: Caesarsalaattia savustetulla kirjolohella G, L 🥗
-    - Favourite Plate: Ylikypsää härkää, grilli bataattia ja bearnaisea L 🍠 🥩 🔥
 - Lounas
     - Aamiainen: Riisipuuroa G, L, Mu 🍚
     - Cozy: Kirjolohipyöryköitä L, Meillä tehtyä perunamuusia G, L, Mu, Tilli-kermaviilikastiketta G, L, Mu 🐟 🥔
@@ -63,6 +65,9 @@ _Last updated: 2026-12-14 06:05 (Europe/Helsinki)_
     - Roots: Marry me kasvispastaa M, Mu, VEG 🥬 🍝
     - Sides: Paahdettua porkkanaa ja punajuurta M,G,Veg 🥕
     - Jälkiruoka: Puolukkarahkaa G, L, Mu 🍰
+- My Plate
+    - Easy Plate: Kananpoika-caesarsalaatti L 🐔 🥗
+    - Favourite Plate: Ylikypsää härkää, grilli bataattia ja bearnaisea L 🍠 🥩 🔥
 - Salad and soup
     - Keittolounas: Juuressosekeittoa G, L, Mu, SIS.LUOMUA 🍲
     - My Salad: Runsas salaattipöytä 🥗
@@ -86,20 +91,69 @@ _Last updated: 2026-12-14 06:05 (Europe/Helsinki)_
 
 ## 8. 🏰 [Ravintola Fortezza](https://ravintolapalvelut.iss.fi/fortezza/)
 
-- ⚠️ Menu unavailable right now — see the [website](https://ravintolapalvelut.iss.fi/fortezza/) directly. (today's menu block not found)
+- Lounas
+    - Juustoinen paprikakeitto (L, G) 🍲 🧀
+    - Lihapyöryköitä kermakastikkeessa ja perunakasvispaistos (L, G) 🥬 🥔 🍖
+    - Kasvispihvit ja yrttijugurttikastike (L, G) 🥬
+    - Sitruunainen avocadopasta (L) 🥑 🍝 🍋
+    - Rahkapannukakkuja, hilloa ja kermavaahtoa (L) 🥞 🍰
 
 ## 9. 🧆 [Mezza Restaurant](https://mezza.fi/lounas/)
 
-- ⚠️ Menu unavailable right now — see the [website](https://mezza.fi/lounas/) directly. (today's menu not published on the website)
+- Päivän keitto
+    - Linssikeitto (G, L) 🍲
+- Salaattibuffet
+    - 16 raikasta salaattia, Mezzan välimerelliset herkkuleivät sekä 3 herkullista dippiä: tzatziki, harissa ja hummus. 🥗
+- Pääruoat
+    - Rapeaksi friteerattu mehevä kanafilee – saatavilla myös gluteenittomana 🐔
+    - Välimerellinen kasvispata (G, V) 🥬
+    - Täyteläinen chili con carne (M, G)
+    - Mehevät lihapyörykät herkullisessa kastikkeessa 🍖
+- Lisukkeet
+    - Mehevät kanatacot herkullisilla täytteillä 🐔 🌮
+    - Höyryävän kuohkea basmatiriisi (G, V) 🍚
+    - Itämainen sahramilla maustettu biryani-riisi (G, V) 🍚
+    - Rapeapintaiset, yrttimaustetut uuniperunat (G, V) 🥔
+    - Samettinen pinaatti-fetapasta 🍝
+    - Samettisen pehmeä perunamuusi 🥔
+    - Kullanrapeat falafelpyörykät (G, V)
+- Saatavilla myös
+    - LIHAPIZZAT 🍖 🍕
+    - Pepperoni Classico – Mausteista pepperonia ja suussa sulavaa mozzarellaa.
+    - KASVISPIZZA 🥬 🍕
+    - Funghi e Formaggio – Herkullisia herkkusieniä, täyteläistä parmesaania ja sulavaa mozzarellaa. 🍄‍🟫
+- Jälkiruoka
+    - Mehevää kookosbaklavaa sekä herkullista kakkua. 🍰
 
 ## 10. 🎻 [Food & Co Quartetto Plus](https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/espoo/quartetto-plus/)
 
-- ⚠️ Menu unavailable right now — see the [website](https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/espoo/quartetto-plus/) directly. (today's menu day not found)
+- Lounas buffet — 18,00 €
+    - Tofua, kasviksia ja pähkinää -Tahu goreng Indonesia (A, G, ILM, L, M, Veg, VS) 🥬 🌰
+    - Lempeän tulista kebabkastiketta (A, G, L, M, VS), pitaleipä (A, L, M, Veg) ja riisiä (G, L, M, Veg) 🍚 🍞
+    - Hunaja-korianteriraitaa (A, G, ILM, L)
+    - Päivän pizza () 🍕
+    - Mansikkariisi () 🍚
+- Punnittava Fresh buffet 18,90 €/kg — 18,90 €/kg
+    - Kylmäsavulohta () 🐟
+    - juustoa () 🧀
+    - Nyhtöbroileria () 🐔
 
 ## 11. 🏢 [Tastory Q4A](https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/tastory/kaupungit/espoo/q4a/)
 
-- ⚠️ Menu unavailable right now — see the [website](https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/tastory/kaupungit/espoo/q4a/) directly. (today's menu day not found)
+- Herkkusienikeittoa (A, G, ILM, L, M, Veg) 🍲 🍄‍🟫
+- Vuustokasvispyöryköitä - Mö chavre (A, ILM, L, M, Veg, VS) ja curry-kauragurttia (\*, A, G, ILM, L, M, Veg) 🥬
+- Puna-ahventa ja sitruuna-smetanakastiketta (A, G, L) ja paahdettuja yrttiperunoita (\*, G, ILM, L, M, Veg) 🍋
+- Täyteläisen maustettua broileria - Broileria Tikka Masala (\*, A, G, L, VS) ja basmatiriisiä (G, L, M, Veg) 🐔 🍚
+- Jäätelöbuffet () 🍦
 
 ## 12. 🏔️ [Nepal Palace](https://nepalpalace.fi/en/lunch/)
 
-- ⚠️ Menu unavailable right now — see the [website](https://nepalpalace.fi/en/lunch/) directly. (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+- 1. TOFU SAAG (L,G,V) 🌶️ 13.00€ — Fried tofu and spinach in curry sauce
+- 2. VEG KOFTA (G) 13,50€ — Vegetable balls in curry-cream sauce. 🥬
+- 3. BUTTER CHICKEN (L,G) 13,80€ — Tandoori chicken breast pieces in tomato-butter-cream sauce 🐔 🍅
+- 4. CHICKEN MASALA (L,G) 🌶️ 13,80€ — Tender chicken simmered in a rich, spicy masala sauce. 🐔
+- 5. LAMB KOFTA CHILLI (L,G) 🌶️🌶️🌶️ 13,80€ — Lamb meat balls in tomato chilli-soy sauce. 🐑 🍖 🍅
+- 6. SHRIMPS KORMA (L,G) 13,80€ — Shrimps in curry cream butter sauce with cashewnuts 🍤 🌰
+- 7. MIXED LUNCH 15,00€ — Choose any of the above two items (no. 1-5) to make a single dish
+- 8. CHICKEN TIKKA (L,G) 🌶️🌶️ 15,90€ — Herb-yoghurt marinated chicken grilled in tandoori oven with onion and capsicum in yoghurt sauce 🐔 🔥
+- 9. MONDAY SPECIAL SIZZLER (G) 🌶️🌶️ 18,90€ — Tandoori chicken pieces, cottage cheese, tandoori lamb pieces with cashew nuts in chilli-masala sauce. 🐔 🐑 🧀 🌰
