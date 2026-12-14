@@ -19,9 +19,9 @@ get a live URL), or read the plain-text [`MENU.md`](MENU.md).
   **Show** under **Hidden restaurants** at the bottom. The chevron folds or unfolds each menu.
   These settings persist in the current browser across menu updates.
 - The header shows today's weather and temperature range for Leppävaara from Open-Meteo.
-- A [GitHub Actions workflow](.github/workflows/update-menu.yml) runs the script automatically
-  on weekday mornings (05:30 UTC) and commits the updated files, so the page is fresh before
-  lunchtime. You can also trigger it manually from the *Actions* tab.
+- The Mac dispatches the [GitHub Actions workflow](.github/workflows/update-menu.yml)
+  once daily at 08:00 Europe/Helsinki. There is no GitHub cron or automatic retry.
+  The generator skips weekends. Manual runs remain available from the Actions tab.
 
 ## Run it yourself
 
