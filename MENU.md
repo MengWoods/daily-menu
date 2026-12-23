@@ -1,12 +1,12 @@
 # 🍱 Daily Lunch Menu — Leppävaara, Espoo
 
-**Tiistai 22.12.2026** (Tuesday)
+**Keskiviikko 23.12.2026** (Wednesday)
 
-_Last updated: 2026-12-22 08:00 (Europe/Helsinki)_
+_Last updated: 2026-12-23 08:00 (Europe/Helsinki)_
 
 ## 1. 🏨 [Comfort Hotel Sello](https://www.sello.fi/ravintolat-espoo/comfort-hotel-sello-ravintola)
 
-- Mozzarella-kanapasta (L) Porttobello ravioleita tomaattikastikkeessa (VE) — 14,00 € 🐔 🍝
+- Kalkkuna cordon bleu (L) Valkosipulikermaperunoita (L,G) Chipotle majoneesia  (M,G) Italialaisia kasvispyöryköitä  (VE,G) — 14,00 € 🐔 🥬
 
 ## 2. 🏭 [Ravintola Factory Leppävaara](https://ravintolafactory.com/lounasravintolat/ravintolat/espoo-leppavaara/)
 
@@ -14,13 +14,13 @@ _Last updated: 2026-12-22 08:00 (Europe/Helsinki)_
 
 ## 3. 🇳🇵 [Kathmandu Palace](https://kathmandupalace.fi/en/lunch/?lang=en)
 
-- 1.TOFU CHANA MASALA (L,G) 🌶️ 12,50€ — Tofu and chickpeas in spicy masala sauce 🫘
-- 2.PALAK PNEER (G) 13,00€ — Spinach, paneer & onion in creamy curry sauce
-- 3.MANGO CHICKEN (L,G) 13,50€ — Chicken breast & mango in tomato butter cream sauce 🐔 🥭
-- 4.LAMB KOFTA CHILLI (L) 🌶️🌶️🌶️ 13,50€ — Lamb meatballs with leek, tomato-onion-soy chilli sauce 🐑 🧆 🍅
-- 5.SHRIMPS KORMA (L,G) 13,50€ — Shrimps with tomato in curry sauce and coconut with cashew nuts 🍤 🌰
+- 1.TOFU MASALA (G,L) 🌶️ 12,50€ — Tofu, tomato and ginger in curry masala sauce. 🍅
+- 2.MALAI KOFTA (L) 13,00€ — Soft vegetable balls with cashew nuts, paneer & honey in creamy tomato sauce 🥬 🌰
+- 3.CHICKEN CHILLI (L,G) 🌶️🌶️🌶️ 13,50€ — Chicken breast, onion and capsicum in spicy tomato, garlic, chili and soya sauce 🐔 🍅
+- 4.LAMB BUTTER MASALA (L,G) 🌶️ 13,50€ — Stewed lamb with tomato in butter & masala sauce. 🐑 🍅
+- 5.FISH KORMA (L,G) 13,50€ — Fried pangasius fillets and cashew nuts in creamy coconut tomato curry sauce 🐟 🌰
 - 6.MIXED LUNCH 14,50€ — You can choose any two above dishes to make a single dish.
-- 7.TODAY’S SPECIAL – KATHMANDU HOT MIX (G) 🌶️🌶️ 15,50€ — Tandoori grilled lamb tenderloin, chicken, king prawns, cottage cheese and capsicum cashew nuts with yogurt-garlic peper sauce. 🐔 🍤 🐑 🧀 🔥 🌰
+- 7.TODAY’S SPECIAL – KATHMANDU SPECIAL KARAI (G) 15,50€ — Tandoori chicken fillet, cottage cheese, cheese, coconut, honey & cashew in cream & tomato sauce 🐔 🧀 🌰
 
 ## 4. 🏇 [Ravintola Vermo (Ravilla)](https://vermo.fi/fi-fi/ravintolat/lounas/174/)
 
@@ -29,13 +29,12 @@ _Last updated: 2026-12-22 08:00 (Europe/Helsinki)_
 ## 5. 🍽️ [Ravintola Base](https://ravintolabase.fi/lounas/)
 
 - Lautasannos
-    - Katkarapu-avokadosalaatti (L, G) — 14,00 € 🍤 🥗 🥑
-    - Sienipastaa ja paahdettua vuohenjuustoa (L, G\*) — 14,00 € 🍝 🧀 🍄‍🟫
+    - Halloumicaesarsalaatti (L, G) — 14,00 € 🥗
+    - Pestopastaa ja rapuvarras (L, G\*) — 14,00 € 🍝
 - Keittolounas
-    - Kermaista lohikeittoa (L, G) — 12,00 € 🐟 🍲
+    - Makkarakeittoa (L, G) — 12,00 € 🍲 🌭
 - Buffetlounas
-    - Kinkkua ja laatikoita, herneitä, rosollia, luumuja, joulusinappia (L) — 14,00 € 🐖
-    - One pot -kanapataa (L, G) — 14,00 € 🐔
+    - Herkuttelijan lihapataa ja perunamuhennosta (L, G) — 14,00 € 🥔 🍖
 - A la carte - alkuruoka
     - Vihersalaatti — 8,00 € 🥗
     - Pikkublinit, punasipulia, suolakurkkua, vaahdotettu smetanaa, muikun mätiä — 14,00 €
@@ -59,20 +58,20 @@ _Last updated: 2026-12-22 08:00 (Europe/Helsinki)_
 
 ## 7. 🥗 [Dylan Lepuski](https://www.dylan.fi/lepuski)
 
+- Lisuke
+    - HUOM. OLEMME TÄNÄÄN AVOINNA KLO 13 SAAKKA
+    - Perinteistä perunamuusia (L, G, Saatavilla V) 🥔
+    - 🧑🎄🎄 RAUHAISAA JOULUA KAIKILLE 🧑🎄🎄
 - Keitto ja salaatti
     - Dylanin legendaarinen runsas salaattipöytä, päivän keitto ja Lepuskin hapanjuurifocaccia — 12,50 € 🍲 🥗
 - Keitto
-    - Mausteista linssi-kookoskeittoa (G, V) — 10,50 € 🍲
+    - Täyteläistä metsäsienikeittoa ja ruohosipulia (G, V) — 10,50 € 🍲 🍄‍🟫
 - Kasvisruoka
-    - Valkosipulipaistettua hernistä ja kasviksia bbq-kastikkeessa (G, V) — 14,00 € 🥬
+    - Meheviä kasvispyöryköitä kaurakermakastikkeessa (G, V) — 14,00 € 🥬
 - Kotiruoka
-    - Jauheliha-nachopelti: mausteisella jauhelihalla, cheddarjuustolla, nachoilla ja ranskankermalla (L, G) — 14,00 € 🥩 🍖 🧀
-    - Bbq-kanaa ja ananasta ja maissia (M, G) — 14,00 € 🐔 🌽
-- Lisuke
-    - Höyrytettyä riisiä (G, V) 🍚
-    - Valkosipuli-lohkoperunoita
+    - Haudutettua kanaa ja kasviksia valkosipuli-kermakastikkeessa ja lehtipersiljaa (L, G) — 14,00 € 🐔 🥬
 - Jälkiruoka
-    - Piparkakku-kauramurupaistosta ja puolukka-vaniljavaahtoa (L) 🍰
+    - Keksejä & leivonnaisia
     - Vastajauhettu kahvi
 
 ## 8. 🏰 [Ravintola Fortezza](https://ravintolapalvelut.iss.fi/fortezza/)
@@ -82,29 +81,30 @@ _Last updated: 2026-12-22 08:00 (Europe/Helsinki)_
 ## 9. 🧆 [Mezza Restaurant](https://mezza.fi/lounas/)
 
 - Päivän keitto
-    - Herkkusienikeitto (G,L) 🍲 🍄‍🟫
+    - Bataattikeitto (V, G, M) 🍲 🍠
 - Salaattibuffet
     - 16 raikasta salaattia, Mezzan välimerelliset herkkuleivät sekä 3 herkullista dippiä: tzatziki, harissa ja hummus. 🥗
 - Pääruoat
-    - Rapeaksi friteerattua kanafileetä (myös gluteenittomana) 🐔
+    - Mezzan mehevät kanapyörykät 🐔
     - Välimerellinen kasvispata 🥬
-    - Täyteläinen Chili con Carne
-    - Mehevää kanaa aromaattisessa currykastikkeessa 🐔
+    - Rapeaksi friteerattu kanafilee (saatavilla myös gluteenittomana) 🐔
+    - Chili con carne – mausteinen naudanlihapata 🥩 🍖
+    - Mezzan mehevä uunikana 🐔
 - Lisukkeet
-    - Aromikas punainen riisi (G, V) 🍚
-    - Kuohkea basmatiriisi (G, V) 🍚
-    - Sahramilla maustettu biryani-riisi (G, V) 🍚
-    - Kermaiset pinaatti-fetaperunat (G, L) 🥔
-    - Rapeat falafelpyörykät (G, V)
-    - Kultaiset Mausteperunat (V, G) 🥔
-    - Välimerellinen paahdettu paprika-mozzarellapasta 🍝
+    - Aromaattinen sahramibiryani-riisi (G, V) 🍚
+    - Välimerellinen tomaattibulgur (V) 🍅
+    - Gratinoitu tomaatti-mozzarellaperunavuoka (G, L) 🥔 🍅
+    - Rapeat falafelpyörykät
+    - Välimerelliset paahdetut perunat (V, G) 🥔
+    - Kermainen herkkusieni-parmesaanipasta (L) 🍝 🍄‍🟫
 - Saatavilla myös
     - LIHAPIZZAT 🍖 🍕
-    - Kebab Classico – Kebabliha, mozzarella, punasipuli, valkosipulikastike 🍖
+    - Pollo Curry – Kana, mozzarella, mieto currykastike 🐔
+    - Diavola – Pepperoni, jalapeño, mozzarella, punasipuli
     - KASVISPIZZA 🥬 🍕
-    - Mediterranean Garden – Kesäkurpitsa, herkkusieni, kirsikkatomaatti, mozzarella 🍄‍🟫 🍅
+    - Parmigiana – Paahdettu munakoiso, mozzarella, parmesaani
 - Jälkiruoka
-    - Mehevää kookosbaklavaa ja huolella valmistettua kakkua. 🍰
+    - Mehevää kookosbaklavaa sekä maukasta kakkua. 🍰
 
 ## 10. 🎻 [Food & Co Quartetto Plus](https://www.compass-group.fi/ravintolat-ja-ruokalistat/foodco/kaupungit/espoo/quartetto-plus/)
 
@@ -112,21 +112,16 @@ _Last updated: 2026-12-22 08:00 (Europe/Helsinki)_
 
 ## 11. 🏢 [Tastory Q4A](https://www.compass-group.fi/en/ravintolat-ja-ruokalistat/tastory/kaupungit/espoo/q4a/)
 
-- Mustajuurisosekeittoa (A, G, ILM, L, M, Veg, VS) 🍲
-- Kreikkalaista härkäpapu-perunapannua (\*, A, G, ILM, L, M, Veg) 🐟 🥔 🫘
-- Lempeän tulista kebabkastiketta (G, L, M), turkkilaista jogurttia (A, G, L) ja riisiä (G, L, M, Veg) 🍚
-- Paistettua muikkua (A, L)
-- Hyrskypottua (A, G, L)
-- Satokauden kasviksia (G, L, M, Veg) 🥬
-- Mustikkarahkaa ja keksejä (A, L)
+- 13,90
+    - Q4A Tastory joululomalla, Rauhaisaa joulua. ()
 
 ## 12. 🏔️ [Nepal Palace](https://nepalpalace.fi/en/lunch/)
 
-- 1. TOFU CHANA MASALA (L,G,V) 🌶️ 13,00 — Tofu and chickpeas in garlic-onion masala sauce 🫘
-- 2. SAAG KOFTA (G) 13,50€ — Vegetable balls and spinach in creamy curry sauce. 🥬
-- 3. BUTTER CHICKEN (L,G) 13,80€ — Tandoori chicken breast pieces in tomato-butter-cream sauce 4. GARLIC CHICKEN (L,G)🌶️ 13,80€ Tender chicken breast pieces in a rich garlic and onion sauce. 🐔 🍅
-- 5. LAMB CHILLI (L,G) 🌶️🌶️🌶️ 13,80€ — Lamb, onion & capsicum in hot spicy tomato soy sauce 🐑
-- 6. FISH KORMA (L,G) 13,80€ — Pangasius fish with cashew nuts in curry-cream sauce 🐟 🌰
-- 7. MIXED LUNCH 15,00€ — Choose any of the above two items (no. 1-5) to make a single dish
-- 8. CHICKEN TIKKA MASALA (L,G) 🌶️🌶️ 15,90€ — Tandoori chicken pieces in yoghurt masala sauce 🐔
-- 9. TUESDAY SPECIAL SIZZLER (L,G) 🌶️🌶️ 18,90€ — Tandoori chicken breast pieces, lamb, king prawns and cashew nuts in creamy butter-masala sauce. 🐔 🍤 🐑 🌰
+- 1. ALU GOBI (L,G,V) 🌶️ 12.50€ — Potatoes, cauliflower, tomato and onion in masala sauce 🍅
+- 2. SAHI PANEER (G) 13.00€ — Cottage cheese in tomato-butter-cream sauce 3. BUTTER CHICKEN (L,G) 13,80€ Tandoori chicken breast pieces in tomato-butter-cream sauce 🐔 🧀 🍅
+- 4. CHILLI CHICKEN (L,G) 🌶️🌶️🌶️ 13.50€ — Chicken pieces, onion with capsicum in spicy tomato, garlic, chilli and soy sauce. 🐔 🍅
+- 5. LAMB KOFTA (L,G) 13.50€ — Lamb meat balls in curry-cream sauce 🐑 🍖
+- 6. SHRIMPS BUTTER MASALA (L,G) 🌶️ 13.50€ — Shrimps in tomato-butter-cream masala sauce 🍤 🍅
+- 7. MIXED LUNCH 14.50€ — Choose any of the above two items (no. 1-5) to make a single dish
+- 8. NEPAL SPECIAL CHICKEN (G) 🌶️ 15.50€ — Tandoori chicken breast pieces, cottage cheese, cheese, coconut, and cashew in tomato-butter-curry-cream sauce 🐔 🧀 🍅 🌰
+- 9. WEDNESDAY SPECIAL SIZZLER (G) 🌶️🌶️ 18.00 € — Tandoori oven grilled lamb tenderloin pieces, tandoori chicken, king prawns and cottage cheese in yogurt-masala sauce 🐔 🍤 🐑 🧀 🔥
